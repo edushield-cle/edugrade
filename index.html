@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Đảo Kho Báu Lớp 1 | Học và chơi cho bé</title><meta name="theme-color" content="#dff1ff"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8F%9D%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<title>Đảo Kho Báu Lớp 1 | Học và chơi cho bé</title><meta name="theme-color" content="#dff1ff"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Kho Báu Lớp 1"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8F%9D%EF%B8%8F%3C/text%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
 /* Đảo kho báu: biển, cát, mỗi môn một màu */
@@ -421,14 +421,16 @@ function say(t,l='vi',st=''){if(opts.mute)return;hush();talking=true;if(!aiHost(
     const bytes=Uint8Array.from(atob(r.audio),c=>c.charCodeAt(0));
     ac.decodeAudioData(bytes.buffer,buf=>{clips.set(key,buf);toast();if(mine===sayNo&&!settled){settled=true;playClip(buf)}},()=>{toast('Không phát được âm thanh AI (lỗi giải mã)',7000);fallback()})
   },e=>{clearTimeout(timer);clearTimeout(slow);aiOff=Date.now()+60000;toast('Không gọi được giọng AI: '+String((e&&e.message)||e).slice(0,110),9000);fallback()})}
-(()=>{const bar=$('#instbar'),box=$('#instbox'),go=$('#instgo'),LINK=hasRun()?'https://tinyurl.com/edugrade1':location.href.split(/[?#]/)[0];let dp=null;
+(()=>{const bar=$('#instbar'),box=$('#instbox'),go=$('#instgo'),LINK=hasRun()?'https://edushield-cle.github.io/edugrade/':location.href.split(/[?#]/)[0];let dp=null;
  const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
  if(!standalone)bar.hidden=false;
  const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1),and=/Android/.test(ua);
  const open=()=>{box.hidden=false;$('#insturl').textContent=LINK.replace(/^https?:\/\//,'');$('#osios').classList.toggle('hl',ios);$('#osand').classList.toggle('hl',and);const c=$('#instcard');if(ios)c.insertBefore($('#osios'),$('#osand'));else if(and)c.insertBefore($('#osand'),$('#osios'));go.hidden=!dp;$('#instclose').focus()};
  const close=()=>{box.hidden=true};
- addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e});
- $('#instopen').onclick=open;$('#instclose').onclick=close;box.onclick=e=>{if(e.target===box)close()};
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('#instopen').textContent='Cài ngay';});
+ addEventListener('appinstalled',()=>{dp=null;bar.hidden=true;box.hidden=true;toast('Đã cài xong! Bé bấm biểu tượng 🏝️ ở màn hình chính nhé',6000)});
+ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&!hasRun()&&!/claude/.test(location.hostname))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+ $('#instopen').onclick=async()=>{if(dp){const p=dp;dp=null;try{p.prompt();const r=await p.userChoice;if(r&&r.outcome==='accepted')return}catch(e){}}open()};$('#instclose').onclick=close;box.onclick=e=>{if(e.target===box)close()};
  addEventListener('keydown',e=>{if(e.key==='Escape'&&!box.hidden)close()});
  go.onclick=()=>{if(dp){dp.prompt();dp.userChoice.finally(()=>{dp=null;go.hidden=true})}};
  $('#instcopy').onclick=async()=>{try{await navigator.clipboard.writeText(LINK);toast('Đã chép link',3000)}catch(e){const r=document.createRange();r.selectNodeContents($('#insturl'));const s=getSelection();s.removeAllRanges();s.addRange(r);toast('Giữ vào link rồi chọn Sao chép',4500)}};
