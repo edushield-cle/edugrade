@@ -196,7 +196,7 @@ main{padding:16px 14px 30px;min-height:70vh}
   <div class="hero">
     <div><h1>Truy tìm kho báu</h1><p>Toán, Tiếng Việt, Tiếng Anh lớp 1. Chơi mỗi ngày một chút, gom sao để mở rương.</p>
       <button class="go" id="daily">▶ Chơi một trò bất kì</button><button data-go="ontap">📚 Bài học</button><button data-go="exam">📝 Thi thử</button></div>
-    <img class="isle" src="art/hero.webp" width="600" height="420" alt="">
+    <img class="isle" src="art_hero.webp" width="600" height="420" alt="">
   </div>
   <div class="chest" id="chest"></div>
   <div id="hstats"></div>
@@ -393,7 +393,16 @@ const synth=window.speechSynthesis;
 const FEM=/hoaimy|hoai my|linh|female|nữ|nu\b|google tiếng việt|google vietnamese|tiếng việt|vietnamese/i,MALE=/namminh|nam minh|male\b|nam\b/i;
 const voice=l=>{if(!synth)return;const a=synth.getVoices().filter(v=>v.lang.toLowerCase().startsWith(l));return a.find(v=>FEM.test(v.name)&&!MALE.test(v.name))||a.find(v=>!MALE.test(v.name))||a[0]};
 /* giọng đọc: ưu tiên giọng AI qua Apps Script (hàm docGiong), nếu không được thì dùng giọng của máy */
-const aiHost=()=>window.google&&google.script&&google.script.run;
+const GAS_URL='https://script.google.com/macros/s/AKfycbzXbrEYa2vssM-Rgd1i5sVvjR1qxcXwL_HJxydMUd602zrFv_4q3iWKhPsYx8eInkiNTQ/exec';
+const hasRun=()=>!!(window.google&&google.script&&google.script.run);
+const remoteOk=()=>/^https?:$/.test(location.protocol)&&!/claude|localhost|127\.0\.0\.1/.test(location.hostname);
+const aiHost=()=>hasRun()||remoteOk();
+/* giọng AI: trong Apps Script thì gọi trực tiếp, ở trang khác (GitHub Pages...) thì gọi qua địa chỉ web của Apps Script */
+function aiRun(t,l,st,ok,bad){
+  if(hasRun())return google.script.run.withSuccessHandler(ok).withFailureHandler(bad).docGiong(t,l,st);
+  const q={a:'giong',t,l,s:st||''};
+  (t.length<=300?fetch(GAS_URL+'?'+new URLSearchParams(q)):fetch(GAS_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(q)}))
+    .then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(ok,bad)}
 let aiOff=0,sayNo=0,playing=null,talking=false,after=null;const clips=new Map();
 const canSay=l=>!!(voice(l)||(aiHost()&&Date.now()>aiOff));
 function ended(n){if(n!==sayNo)return;talking=false;duck(.09);const f=after;after=null;if(f)f()}
@@ -407,12 +416,12 @@ function say(t,l='vi',st=''){if(opts.mute)return;hush();talking=true;if(!aiHost(
   try{ac=ac||new AudioContext();ac.resume()}catch(e){return deviceSay(t,l,st)}
   if(clips.has(key))return playClip(clips.get(key));
   let settled=false;const fallback=()=>{if(settled)return;settled=true;if(mine===sayNo)deviceSay(t,l,st)},timer=setTimeout(()=>{toast('Giọng AI đang tạo lâu hơn mọi khi, con chờ chút nhé…')},9000),slow=setTimeout(()=>{toast('Giọng AI chưa trả lời được',6000);fallback()},30000);toast('🔊 Đang tải giọng đọc…');
-  google.script.run.withSuccessHandler(r=>{clearTimeout(timer);clearTimeout(slow);
+  aiRun(t,l,st,r=>{clearTimeout(timer);clearTimeout(slow);
     if(!r||!r.audio){if(r&&r.off)aiOff=Date.now()+r.off*1000;toast(r&&r.err?'Giọng AI lỗi: '+r.err:r&&r.off>=3600?'Chưa cài GEMINI_API_KEY cho giọng AI':'Giọng AI tạm nghỉ, thử lại sau nhé',9000);return fallback()}
     const bytes=Uint8Array.from(atob(r.audio),c=>c.charCodeAt(0));
     ac.decodeAudioData(bytes.buffer,buf=>{clips.set(key,buf);toast();if(mine===sayNo&&!settled){settled=true;playClip(buf)}},()=>{toast('Không phát được âm thanh AI (lỗi giải mã)',7000);fallback()})
-  }).withFailureHandler(e=>{clearTimeout(timer);clearTimeout(slow);aiOff=Date.now()+60000;toast('Không gọi được giọng AI: '+String((e&&e.message)||e).slice(0,110),9000);fallback()}).docGiong(t,l,st)}
-(()=>{const bar=$('#instbar'),box=$('#instbox'),go=$('#instgo'),LINK=aiHost()?'https://tinyurl.com/edugrade1':location.href.split(/[?#]/)[0];let dp=null;
+  },e=>{clearTimeout(timer);clearTimeout(slow);aiOff=Date.now()+60000;toast('Không gọi được giọng AI: '+String((e&&e.message)||e).slice(0,110),9000);fallback()})}
+(()=>{const bar=$('#instbar'),box=$('#instbox'),go=$('#instgo'),LINK=hasRun()?'https://tinyurl.com/edugrade1':location.href.split(/[?#]/)[0];let dp=null;
  const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
  if(!standalone)bar.hidden=false;
  const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1),and=/Android/.test(ua);
@@ -478,7 +487,7 @@ function owl(text,done,queue,st){if(opts.mute||!canSay('vi'))return done&&done()
   if(talking&&queue)after=go;else go()}
 function fetchClip(t,st=''){const key='vi|'+t+'|'+st;if(!aiHost()||opts.mute||Date.now()<aiOff||clips.has(key))return;
   try{ac=ac||new AudioContext()}catch(e){return}
-  google.script.run.withSuccessHandler(r=>{if(r&&r.audio)ac.decodeAudioData(Uint8Array.from(atob(r.audio),c=>c.charCodeAt(0)).buffer,b=>clips.set(key,b),()=>{})}).withFailureHandler(()=>{}).docGiong(t,'vi',st)}
+  aiRun(t,'vi',st,r=>{if(r&&r.audio)ac.decodeAudioData(Uint8Array.from(atob(r.audio),c=>c.charCodeAt(0)).buffer,b=>clips.set(key,b),()=>{})},()=>{})}
 function good(next,counted){if(!counted)note(true);beep([660,880,1100]);const pr=praise();$('#msg').textContent=pick(['🎉','🌟','👏','🥳','💖','🏅'])+' '+pr;$('#stage').style.pointerEvents='none';
   let waited=false,spoke=false,gone=false;const go=()=>{if(waited&&spoke&&!gone){gone=true;next()}};
   later(()=>{waited=true;go()},1100);later(()=>{waited=spoke=true;go()},7000);const r=run;owl(pr,()=>{if(r!==run)return;spoke=true;go()},true,'khen')}
@@ -697,7 +706,7 @@ const READS=[
 ];
 /* ===== tranh vẽ cho góc đọc: mỗi bài một tranh art/<bài>.jpg ===== */
 const ART={"rsen":"Đầm sen với hoa trắng, nhị vàng, lá xanh mọc lên từ bùn.","rcay":"Bác nông dân cày ruộng dưới nắng trưa, em bé bưng bát cơm đầy.","rthu":"Bé Na vẽ tranh biển đảo tặng chú bộ đội, nghĩ đến lúc chú nhận được quà.","rdan":"Làng ngập nước, các chú bộ đội chèo thuyền, bế em bé và cõng cụ già.","rbac":"Các bạn nhỏ đọc sách, nắm tay nhau, rửa tay sạch bên ao sen, mừng ngày 19 tháng 5.","rkimdong":"Núi rừng Cao Bằng với nhà sàn, con suối, lá thư và khăn quàng đỏ.","rcongcha":"Cha, mẹ và con bên ngọn núi cao và dòng nước chảy ra từ nguồn.","rbaubi":"Bầu và bí chung một giàn, bạn trai đỡ bạn gái bị ngã.","rnhieu":"Tấm vải đỏ phủ giá gương, mọi người giúp đỡ và tặng vở cho nhau.","rgioto":"Mọi người dâng lễ lên đền Hùng ngày mùng mười tháng ba."};
-const artwork=id=>`<img class="art" src="art/${id}.jpg" width="1200" height="900" alt="Tranh: ${ART[id]}">`;
+const artwork=id=>`<img class="art" src="art_${id}.jpg" width="1200" height="900" alt="Tranh: ${ART[id]}">`;
 /* câu hỏi góc đọc: [hỏi, đúng, sai...] */
 const READQ={
 rsen:[['Bài ca dao nói về hoa gì?','hoa sen','hoa hồng','hoa cúc'],['Sen mọc ở đâu?','trong đầm','trên núi','trên mái nhà'],['Lá sen màu gì?','màu xanh','màu đỏ','màu tím'],['Nhị sen màu gì?','màu vàng','màu đen','màu xanh'],['Sen mọc gần bùn, hoa thế nào?','không hôi mùi bùn','rất hôi','dính đầy bùn']],
