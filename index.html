@@ -297,7 +297,7 @@ footer{padding:0 14px 28px;font-size:14px;color:var(--soft);text-align:center}
 </main>
 <footer><div class="foot"><div><h4>🏝️ Đảo Kho Báu Lớp 1</h4><p>Học mà chơi, chơi mà học. Nội dung bám sát môn Toán, Tiếng Việt, Tiếng Anh lớp 1 (bộ sách Kết nối tri thức), xếp từ dễ đến khó.</p></div>
 <div><h4>Đi nhanh tới</h4><div class="fl"><button data-v="ontap">📚 Bài học</button><button data-v="luyen">🎯 Ôn tập</button><button data-v="exam">📝 Thi thử</button><button data-v="parent">👨‍👩‍👧 Phụ huynh</button></div></div>
-<small id="vstat">Bản 12/12 23:30 · Giọng đọc: chưa đọc câu nào</small><small>Câu hỏi do người soạn tự biên soạn cho học sinh lớp 1. Ba mẹ nên ngồi cùng con để trò chuyện về từng câu. Kết quả chỉ lưu trên thiết bị này.</small></div></footer>
+<small id="vstat">Bản 13/12 12:00 · Giọng đọc: chưa đọc câu nào</small><small>Câu hỏi do người soạn tự biên soạn cho học sinh lớp 1. Ba mẹ nên ngồi cùng con để trò chuyện về từng câu. Kết quả chỉ lưu trên thiết bị này.</small></div></footer>
 <style>
 /* ===== Clean & Kid-Friendly Minimalist ===== */
 :root,:root[data-theme=light]{--page:#faf9f6;--sea:#f2f4f8;--card:#fff;--ink:#2b3648;--soft:#687488;--sand:#fff0c2;--line:#e8e5de;--blue:#2f73d6;--coral:#e9633f;--leaf:#1f8f5f;--shade:0 2px 10px rgba(43,54,72,.06)}
@@ -412,7 +412,7 @@ const canSay=l=>!!(voice(l)||(aiHost()&&Date.now()>aiOff));
 function ended(n){if(n!==sayNo)return;talking=false;duck(.09);const f=after;after=null;if(f)f()}
 function hush(){sayNo++;talking=false;after=null;if(playing){try{playing.stop()}catch(e){}playing=null;duck(.09)}if(synth)synth.cancel()}
 function deviceSay(t,l,st){const v=voice(l);vstat('giọng của thiết bị'+(v?' ('+v.name+')':' (không có giọng tiếng Việt)')+(aiHost()?' · AI chưa dùng được':' · mở bằng link Apps Script mới có giọng AI'));if(!v){$('#novoice').hidden=false;return ended(sayNo)}const mine=sayNo,u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=st==='khen'?.9:.72;u.pitch=st==='khen'?1.35:1.2;u.onstart=()=>duck(.025);u.onend=u.onerror=()=>ended(mine);synth.speak(u)}
-function vstat(m){const e=$('#vstat');if(e)e.textContent='Bản 12/12 23:30 · Giọng đọc: '+m}
+function vstat(m){const e=$('#vstat');if(e)e.textContent='Bản 13/12 12:00 · Giọng đọc: '+m}
 function playClip(buf){toast();vstat('AI (giọng nữ Gemini) ✅');const n=ac.createBufferSource();n.buffer=buf;n.connect(ac.destination);n.onended=()=>{if(playing===n){playing=null;ended(sayNo)}};playing=n;duck(.025);n.start()}
 let toastT=0;function toast(m,ms){const e=$('#aitoast');if(!m){e.hidden=true;return}e.textContent=m;e.hidden=false;clearTimeout(toastT);if(ms)toastT=setTimeout(()=>e.hidden=true,ms)}
 const pend=new Map(),VOICE_VER='v3';
@@ -676,8 +676,70 @@ function quiz(s,done){const q=items[round];ask(q.q,q.nosay?q.q:q.say||q.q,q.nosa
   if(q.auto)say(q.say,q.lang);
   s.append(el('div',null,q.html));
   s.append(options(q.list,q.ok,()=>{if(q.say)say(q.say,q.lang);good(done)},q.hint,q.list.some(v=>v.length>4)?'long':''))}
+/* ===== dạng bài mới từ đề ôn tập (đáp án đều được tính bằng code) ===== */
+const oth=r=>near(r).filter(x=>x!==r).slice(0,2);
+function rexpr(n){for(;;){let v=rnd(0,10),s=''+v,i=1,g=0;while(i<n&&g++<200){const add=Math.random()<.5,b=rnd(0,10);if(add&&v+b<=10){v+=b;s+=' + '+b;i++}else if(!add&&v-b>=0){v-=b;s+=' − '+b;i++}}if(i>=n)return{s,v}}}
+function qMissing(){const k=L3(0,1,2)===0?pick([0,1]):L3(0,pick([2,3]),pick([2,3,4]));let t,r;
+  if(k===0){const b=rnd(1,10),a=rnd(0,b);r=b-a;t=a+' + □ = '+b}
+  else if(k===1){const b=rnd(1,10),a=rnd(0,b);r=b-a;t='□ + '+a+' = '+b}
+  else if(k===2){const a=rnd(1,10),b=rnd(0,a);r=a-b;t=a+' − □ = '+b}
+  else if(k===3){const a=rnd(0,9),b=rnd(1,10-a);r=a+b;t='□ − '+a+' = '+b}
+  else{for(;;){const e=rexpr(2),a=rnd(0,10),m=pick([0,1,2]);if(m===0&&e.v>=a){r=e.v-a;t=a+' + □ = '+e.s;break}if(m===1&&a>=e.v){r=a-e.v;t=a+' − □ = '+e.s;break}if(m===2&&e.v+a<=10){r=e.v+a;t='□ − '+a+' = '+e.s;break}}}
+  return Q('Số nào điền vào ô □?',big(t),r,oth(r),{hint:'Con thử từng số vào ô □ rồi tính lại nhé'})}
+function qTF(){const want=Math.random()<.5;for(let g=0;g<300;g++){const n1=L3(1,2,3),n2=L3(1,2,3),a=rexpr(n1===1?1:n1),b=rexpr(n2===1?1:n2);if(n1===1){a.s=''+a.v}if(n2===1){b.s=''+b.v}const sg=pick(['>','<','=']);if(a.s===b.s)continue;if((cmp(a.v,b.v)===sg)===want)return Q('Câu này đúng hay sai?',big(a.s+' '+sg+' '+b.s),want?'Đúng':'Sai',[want?'Sai':'Đúng'],{hint:'Con tính từng bên rồi so sánh nhé'})}return qCmp()}
+function qCmp3(){const n1=L3(1,2,3),n2=L3(2,2,3);let a,b;for(let g=0;g<200;g++){a=rexpr(n1);b=rexpr(n2);if(a.s!==b.s&&(Math.random()<.7||a.v===b.v||g>80))break}
+  return Q('Chọn dấu thích hợp',big(a.s+' … '+b.s),cmp(a.v,b.v),['>','<','='].filter(x=>x!==cmp(a.v,b.v)),{hint:'Tính từng bên trước, rồi so sánh nhé'})}
+function qCalc3(){const e=rexpr(L3(2,3,3));return Q('Tính kết quả',big(e.s+' = ?'),e.v,oth(e.v),{hint:'Tính lần lượt từ trái sang phải nhé'})}
+function qChain(){const n=L3(2,2,3);let v=rnd(0,10),t=''+v,i=0,g=0;while(i<n&&g++<300){const add=Math.random()<.5,b=rnd(1,10);if(add&&v+b<=10){v+=b;t+=' ➜ (+'+b+') ➜ ?';i++}else if(!add&&v-b>=0){v-=b;t+=' ➜ (−'+b+') ➜ ?';i++}}
+  return Q('Số ở dấu ? cuối cùng là số nào?',big(t),v,oth(v),{hint:'Tính lần lượt từng bước nhé'})}
+function qExtreme(){const nums=mix([0,1,2,3,4,5,6,7,8,9,10]).slice(0,4),s=[...nums].sort((a,b)=>a-b),k=L3(pick([0,1]),pick([2,3]),pick([4,5]));let q,ok,o;
+  if(k===0){q='Số nào lớn nhất?';ok=s[3];o=nums.filter(x=>x!==ok).slice(0,2)}
+  else if(k===1){q='Số nào bé nhất?';ok=s[0];o=nums.filter(x=>x!==ok).slice(0,2)}
+  else if(k<4){const up=k===2;q=up?'Xếp các số từ bé đến lớn':'Xếp các số từ lớn đến bé';const f=a=>a.join(', '),right=up?s:[...s].reverse(),w=[[...right].reverse(),(()=>{const c=[...right];[c[0],c[1]]=[c[1],c[0]];return c})(),(()=>{const c=[...right];[c[2],c[3]]=[c[3],c[2]];return c})()].map(f).filter(x=>x!==f(right));ok=f(right);o=[...new Set(w)].slice(0,2)}
+  else{q=k===4?'Số lớn nhất trừ số bé nhất bằng mấy?':'Số lớn nhất cộng số bé nhất bằng mấy?';const d=k===4?s[3]-s[0]:s[3]+s[0];ok=d;o=[...new Set([d+1,d+2,d-1,d-2,s[3],s[0]])].filter(x=>x!==d&&x>=0).slice(0,2)}
+  return Q(q,big(nums.join('   ')),ok,o,{hint:k<2?'Con so sánh các số với nhau nhé':'Con tìm số bé nhất và số lớn nhất trước nhé'})}
+function qSeq(){const st=L3(1,pick([1,2]),2),down=Math.random()<.4,len=5;let a=down?rnd(st*(len-1),10):rnd(0,10-st*(len-1));if(!down&&Math.random()<.4&&st===2)a=pick([0,1].filter(x=>x+st*(len-1)<=10));const arr=Array.from({length:len},(_,i)=>down?a-st*i:a+st*i),m=rnd(1,len-2),r=arr[m];
+  return Q('Số nào điền vào ô trống?',big(arr.map((x,i)=>i===m?'□':x).join(', ')),r,oth(r),{hint:'Xem mỗi số hơn hoặc kém số trước mấy đơn vị nhé'})}
+function qBetween(){const a=rnd(0,8);return Q(pick(['Số nào lớn hơn '+a+' và bé hơn '+(a+2)+'?','Số nào nằm giữa '+a+' và '+(a+2)+'?']),big(a+' < □ < '+(a+2)),a+1,oth(a+1),{hint:'Số đó nằm ngay giữa '+a+' và '+(a+2)})}
+function qTri(){const k=L3(0,1,2),n=(k+1)*(k+2)/2,rot=pick([0,90,180,270]);let l='';for(let i=1;i<=k;i++)l+='<path d="M40 8L'+(6+68*i/(k+1))+' 70"/>';
+  return Q('Có bao nhiêu hình tam giác?',pic('<svg viewBox="0 0 80 80" width="150" height="150" stroke="#16365a" stroke-width="3" stroke-linejoin="round" fill="#ffe08a33"><g transform="rotate('+rot+' 40 40)"><path d="M40 8L6 70H74Z"/>'+l+'</g></svg>'),n,[...new Set([n+1,n+2,n-1,n-2,n+3].filter(x=>x>0&&x!==n))].slice(0,2),{hint:'Đếm hình nhỏ trước, rồi đếm hình ghép từ hai hay nhiều hình nhỏ nhé'})}
+function qPExpr(){const add=Math.random()<.5,[x,y,th,e]=pick([['Mai','Hà','quả bóng','⚽'],['Nam','Bình','con diều','🪁'],['Lan','Hoa','bông hoa','🌼'],['An','Bảo','cái kẹo','🍬'],['Tú','Dũng','viên bi','🔮']]);let a,b;if(add){a=rnd(2,8);b=rnd(1,Math.min(a-1,10-a))}else{a=rnd(3,10);b=rnd(1,a-1)}
+  if(!(b>=1&&a>b)){return qPExpr()}const r=add?a+b:a-b,f=(p,o,q)=>p+(o?' + ':' − ')+q+' = '+(o?p+q:p-q);
+  const txt=add?x+' có '+a+' '+th+'. '+y+' có '+b+' '+th+'. Hỏi hai bạn có tất cả mấy '+th+'?':x+' có '+a+' '+th+'. '+x+' cho '+y+' '+b+' '+th+'. Hỏi '+x+' còn lại mấy '+th+'?';
+  return Q('Chọn phép tính đúng',pic(e)+'<p class="story">'+txt+'</p>',f(a,add,b),[f(a,!add,b),f(a,add,b+1)],{hint:add?'Có tất cả, gộp lại: làm phép cộng':'Cho đi, còn lại: làm phép trừ'})}
+/* Tiếng Việt: bổ sung */
+VAN2.push(['chiếc ch','uông','uôn','','🔔'],['cánh b','uồm','uồn','','⛵'],['cái g','ương','ưng','','🪞']);
+SENT.push('Mặt trời tỏa sáng khắp mọi nơi.','Mẹ em có gương mặt trái xoan.','Chị Khánh đoạt giải Nhất.','Các chú lính cứu hỏa thật dũng cảm.','Con mèo trèo cây cau.','Mưa rơi lộp độp trên mái tôn.');
+PAIRS.push([['Mèo mướp','bắt chuột rất tài.'],['Cả lớp','hăng say học tập.'],['Xôi nếp','dẻo và thơm.'],['Bố của Quyên','là bộ đội.']],
+ [['Con thuyền','căng buồm ra khơi.'],['Nghỉ hè, bé','về quê ngoại.'],['Mặt trời','tỏa sáng khắp mọi nơi.'],['Chị Khánh','đoạt giải Nhất.']]);
+STORIES.push(
+ {t:'Lớp học của cô Sẻ nâu ở trên giàn mướp. Một hôm cô bị ốm. Cả lớp rủ nhau đến thăm cô. Cô rất cảm động vì các bạn nhỏ biết đoàn kết và học giỏi.',q:[['Lớp học của cô Sẻ nâu ở đâu?','trên giàn mướp','dưới gốc cây','trong hang đá'],['Cả lớp đến thăm cô vì sao?','cô bị ốm','cô đi vắng','được nghỉ học'],['Vì sao cô cảm động?','các bạn đoàn kết, học giỏi','trời nắng đẹp','được nghỉ sớm']]},
+ {t:'Chú bộ đội đóng quân ở huyện đảo xa. Chú canh giữ để người dân được bình yên. Em hứa sẽ chăm ngoan, học thật giỏi để chú yên tâm.',q:[['Chú bộ đội đóng quân ở đâu?','huyện đảo xa','trong nhà em','ở trường học'],['Chú canh giữ để làm gì?','người dân được bình yên','bán hàng','dạy hát'],['Em hứa điều gì?','chăm ngoan, học thật giỏi','chơi cả ngày','ăn thật nhiều']]});
+STORIES2.push(
+ {t:'Đêm Trung thu, trăng rằm sáng tỏ. Đám trẻ rước đèn con ong, đèn cá vàng, đèn con thỏ. Các bạn cùng xem múa lân và phá cỗ.',q:[['Đêm Trung thu, trăng thế nào?','sáng tỏ','tối đen','mờ mờ'],['Đèn nào có trong bài?','đèn cá vàng','đèn con hổ','đèn con gà'],['Các bạn cùng làm gì?','xem múa lân, phá cỗ','đi bơi','trồng cây']]},
+ {t:'Ve sống trên cây, suốt ngày nhởn nhơ ca hát. Kiến thì chăm chỉ đi tìm thức ăn. Mùa đông đến, Ve đói phải xin Kiến cho ăn.',q:[['Ve sống ở đâu?','trên cây','dưới nước','trong hang'],['Ai chăm chỉ tìm thức ăn?','Kiến','Ve','Sâu'],['Mùa đông, Ve phải làm gì?','xin Kiến cho ăn','đi du lịch','ngủ suốt ngày'],['Bài học: con nên làm gì?','vui chơi nhưng vẫn chăm làm','chỉ chơi thôi','chỉ ngủ thôi']]},
+ {t:'Giàn gấc nhà bà sai chi chít quả. Bà chăm sóc rất cẩn thận. Gấc chín có màu đỏ. Bà nấu xôi gấc cho cả nhà ăn.',q:[['Giàn gấc nhà bà thế nào?','sai chi chít quả','không có quả','bị đổ hết'],['Gấc chín có màu gì?','đỏ','xanh','tím'],['Bà nấu món gì?','xôi gấc','canh chua','cháo cá']]});
+const CK=[['','k','ính râm','🕶️'],['bánh ','c','uốn','🥞'],['','qu','ả mít','🍈'],['chả ','qu','ế','🍖'],['cánh ','c','ửa','🚪'],['quả ','c','am','🍊'],['cái ','qu','ạt','🌀'],['cái ','k','éo','✂️'],['','k','ể chuyện','📖'],['con ','k','iến','🐜'],['chiếc ','k','ính','👓']];
+function qCK(){const w=pickD(CK,x=>(x[0]+x[2]).length);return Q('Điền c, k hay qu?',pic(w[3])+'<div class="big">'+w[0]+'…'+w[2]+'</div>',w[1],['c','k','qu'].filter(x=>x!==w[1]),{say:w[0]+w[1]+w[2],hint:'k đứng trước i, e, ê. qu đi với a. c đứng trước các chữ còn lại'})}
+const RDG=[['sầu ','r','iêng','🍈'],['','gi','ấc ngủ','😴'],['cái ','r','ổ','🧺'],['đôi ','d','ép','🩴'],['quả ','d','ừa','🥥'],['con ','r','ùa','🐢'],['con ','r','ắn','🐍'],['','gi','ó mát','🍃'],['','d','ưa hấu','🍉'],['cá ','r','ô','🐟'],['rau ','d','ền','🥬']];
+function qRDG(){const w=pickD(RDG,x=>(x[0]+x[2]).length);return Q('Điền r, d hay gi?',pic(w[3])+'<div class="big">'+w[0]+'…'+w[2]+'</div>',w[1],['r','d','gi'].filter(x=>x!==w[1]),{say:w[0]+w[1]+w[2]})}
+const CLOZE=[['Mưa rơi ___ trên mái tôn.','lộp độp','xào xạc','róc rách'],['Con mèo ___ cây cau.','trèo','bơi','lái'],['Bà em đã nghỉ ___.','hưu','hươu','hiu'],['Bé ___ tay trước khi ăn.','rửa','dửa','giửa'],['Chú bộ đội canh ___ biển đảo.','giữ','dữ','rữ'],['Cả lớp hăng say ___.','học tập','đi ngủ','chơi trốn'],['Con thuyền căng ___ ra khơi.','buồm','buồn','buôm'],['Quả ___ treo trên cây.','chuông','chuôn','chuôm'],['Mẹ nấu xôi ___ rất thơm.','nếp','nép','nếc'],['Bố em là bộ ___.','đội','đọi','đôi'],['Em ngắm trăng ___ đêm Trung thu.','rằm','rằn','rầm'],['Chị Khánh ___ giải Nhất cuộc thi vẽ.','đoạt','đoặt','đoạc']];
+function qCloze(){const w=pickD(CLOZE,x=>x[0].length);return Q('Chọn từ điền vào chỗ trống',big(w[0].replace('___','…')),w[1],[w[2],w[3]],{say:w[0].replace('___',w[1]),hint:'Con đọc cả câu rồi chọn từ hợp nhất nhé'})}
 const G=(s,t,i,n,d,gen)=>({s,t,i,n,d,make:()=>uniq(gen,10),show:quiz});
 Object.assign(GAMES,{
+ tmiss:G('T',1,'🕵️','Tìm số trong ô □','Điền số còn thiếu',qMissing),
+ ttf:G('T',1,'✅','Đúng hay sai?','Tính rồi chọn',qTF),
+ tcmp3:G('T',1,'⚖️','So sánh phép tính','Tính hai bên rồi so',qCmp3),
+ tcalc3:G('T',1,'🧠','Tính nhiều bước','Cộng, trừ liên tiếp',qCalc3),
+ tchain:G('T',1,'🚂','Chuỗi phép tính','Đi qua từng bước',qChain),
+ textreme:G('T',1,'🏆','Lớn nhất, bé nhất','Sắp xếp các số',qExtreme),
+ tseq:G('T',1,'🧵','Dãy số bí ẩn','Tìm số còn thiếu',qSeq),
+ tbetween:G('T',1,'🥪','Số ở giữa','Lớn hơn, bé hơn',qBetween),
+ ttri:G('T',1,'🔺','Đếm tam giác','Đếm các hình',qTri),
+ tpexpr:G('T',1,'💭','Chọn phép tính đúng','Bài toán có lời văn',qPExpr),
+ vck:G('V',1,'🧩','Điền c, k hay qu?','Chọn chữ cái đúng',qCK),
+ vrdg:G('V',1,'🌿','Điền r, d hay gi?','Chọn chữ cái đúng',qRDG),
+ vcloze:G('V',1,'✍️','Điền từ vào câu','Chọn từ hợp nhất',qCloze),
  position:G('T',1,'🧭','Bạn đứng ở đâu?','Trái, phải, trên, dưới',qPosition),
  tens:G('T',2,'🧮','Chục và đơn vị','Đọc, viết số đến 100',qTens),
  bignum:G('T',2,'⚖️','So sánh số lớn','Liền trước, liền sau',qBig),
@@ -929,10 +991,10 @@ function qCmp(){const m=L3(5,10,10);let a=rnd(0,m),b=rnd(0,m);if(DIF>=0&&DIF<.34
 function qSplit(){const t=rnd(L3(3,5,7),L3(5,8,10)),p=rnd(1,t-1);return Q('Số cần điền là?',big(t+' gồm '+p+' và …'),t-p,near(t-p).filter(x=>x!==t-p))}
 function qShape(){const names=Object.keys(SHAPES),n=pick(names);return Q('Đâu là '+n+'?','',n,names.filter(x=>x!==n),{label:v=>SHAPES[v]})}
 const fromStory=list=>()=>{const st=pickD(list,x=>x.t.length),q=pick(st.q);return Q(q[0],'<div class="story">'+st.t+'</div>',q[1],q.slice(2))};
-const BANK={T1:[qSum,qSum,qSum,qCmp,qSplit,qShape,qPosition],T2:[qTens,qBig,qRocket,qRocket,qRuler,qClock,qWeek,qProblem],
+const BANK={T1:[qSum,qSum,qSum,qCmp,qSplit,qShape,qPosition,qMissing,qTF,qCmp3,qCalc3,qChain,qExtreme,qSeq,qBetween,qTri,qPExpr],T2:[qTens,qBig,qRocket,qRocket,qRuler,qClock,qWeek,qProblem],
  V1:[fromList('Chọn chữ đúng',WORDS),fromList('Chọn chữ đúng',WORDS),fromList('Chọn vần đúng',VAN),fromList('Chọn vần đúng',VAN),fromStory(STORIES)],
- V2:[qVan2,qVan2,qChtr,qTone,fromStory(STORIES2)],E1:[qLook,qListen,qLetter],E2:[qLook,qListen,qLetter,qCount]};
-const KIND={qSum:'Cộng, trừ',qCmp:'So sánh số',qSplit:'Tách và gộp số',qShape:'Hình phẳng, hình khối',qPosition:'Trái, phải, trên, dưới',qTens:'Chục và đơn vị',qBig:'So sánh số lớn',qRocket:'Cộng, trừ đến 100',qRuler:'Đo độ dài',qClock:'Xem giờ',qWeek:'Thứ, ngày',qProblem:'Toán có lời văn',qVan2:'Vần khó',qChtr:'ch/tr, s/x',qTone:'Hỏi hay ngã',qLook:'Nhìn hình chọn từ',qListen:'Nghe chọn từ',qLetter:'Chữ cái đầu',qCount:'Đếm số tiếng Anh'};
+ V2:[qVan2,qVan2,qChtr,qTone,qCK,qRDG,qCloze,fromStory(STORIES2)],E1:[qLook,qListen,qLetter],E2:[qLook,qListen,qLetter,qCount]};
+const KIND={qMissing:'Tìm số còn thiếu',qTF:'Đúng hay sai',qCmp3:'So sánh phép tính',qCalc3:'Tính nhiều bước',qChain:'Chuỗi phép tính',qExtreme:'Lớn nhất, bé nhất',qSeq:'Dãy số',qBetween:'Số ở giữa',qTri:'Đếm hình tam giác',qPExpr:'Chọn phép tính đúng',qCK:'c, k, qu',qRDG:'r, d, gi',qCloze:'Điền từ vào câu',qSum:'Cộng, trừ',qCmp:'So sánh số',qSplit:'Tách và gộp số',qShape:'Hình phẳng, hình khối',qPosition:'Trái, phải, trên, dưới',qTens:'Chục và đơn vị',qBig:'So sánh số lớn',qRocket:'Cộng, trừ đến 100',qRuler:'Đo độ dài',qClock:'Xem giờ',qWeek:'Thứ, ngày',qProblem:'Toán có lời văn',qVan2:'Vần khó',qChtr:'ch/tr, s/x',qTone:'Hỏi hay ngã',qLook:'Nhìn hình chọn từ',qListen:'Nghe chọn từ',qLetter:'Chữ cái đầu',qCount:'Đếm số tiếng Anh'};
 function examList(){const gens=mix(BANK[exS+exT]);let i=0;enTerm=exT;return uniq(()=>{const g=gens[i++%gens.length],q=g();q.kind=KIND[g.name]||(/^Chọn (chữ|vần)/.test(q.q)?q.q:'Đọc hiểu');return q},10)}
 function examNote(score,name,prev){
   const nm=name.split(' học')[0];
