@@ -297,7 +297,7 @@ footer{padding:0 14px 28px;font-size:14px;color:var(--soft);text-align:center}
 </main>
 <footer><div class="foot"><div><h4>🏝️ Đảo Kho Báu Lớp 1</h4><p>Học mà chơi, chơi mà học. Nội dung bám sát môn Toán, Tiếng Việt, Tiếng Anh lớp 1 (bộ sách Kết nối tri thức), xếp từ dễ đến khó.</p></div>
 <div><h4>Đi nhanh tới</h4><div class="fl"><button data-v="ontap">📚 Bài học</button><button data-v="luyen">🎯 Ôn tập</button><button data-v="exam">📝 Thi thử</button><button data-v="parent">👨‍👩‍👧 Phụ huynh</button></div></div>
-<small id="vstat">Bản 13/12 12:00 · Giọng đọc: chưa đọc câu nào</small><small>Câu hỏi do người soạn tự biên soạn cho học sinh lớp 1. Ba mẹ nên ngồi cùng con để trò chuyện về từng câu. Kết quả chỉ lưu trên thiết bị này.</small></div></footer>
+<small id="vstat">Bản 14/12 07:00 · Giọng đọc: chưa đọc câu nào</small><small>Câu hỏi do người soạn tự biên soạn cho học sinh lớp 1. Ba mẹ nên ngồi cùng con để trò chuyện về từng câu. Kết quả chỉ lưu trên thiết bị này.</small></div></footer>
 <style>
 /* ===== Clean & Kid-Friendly Minimalist ===== */
 :root,:root[data-theme=light]{--page:#faf9f6;--sea:#f2f4f8;--card:#fff;--ink:#2b3648;--soft:#687488;--sand:#fff0c2;--line:#e8e5de;--blue:#2f73d6;--coral:#e9633f;--leaf:#1f8f5f;--shade:0 2px 10px rgba(43,54,72,.06)}
@@ -411,11 +411,11 @@ let aiOff=0,sayNo=0,playing=null,talking=false,after=null;const clips=new Map();
 const canSay=l=>!!(voice(l)||(aiHost()&&Date.now()>aiOff));
 function ended(n){if(n!==sayNo)return;talking=false;duck(.09);const f=after;after=null;if(f)f()}
 function hush(){sayNo++;talking=false;after=null;if(playing){try{playing.stop()}catch(e){}playing=null;duck(.09)}if(synth)synth.cancel()}
-function deviceSay(t,l,st){const v=voice(l);vstat('giọng của thiết bị'+(v?' ('+v.name+')':' (không có giọng tiếng Việt)')+(aiHost()?' · AI chưa dùng được':' · mở bằng link Apps Script mới có giọng AI'));if(!v){$('#novoice').hidden=false;return ended(sayNo)}const mine=sayNo,u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=st==='khen'?.9:.72;u.pitch=st==='khen'?1.35:1.2;u.onstart=()=>duck(.025);u.onend=u.onerror=()=>ended(mine);synth.speak(u)}
-function vstat(m){const e=$('#vstat');if(e)e.textContent='Bản 13/12 12:00 · Giọng đọc: '+m}
+function deviceSay(t,l,st){const v=voice(l);vstat('giọng của thiết bị'+(v?' ('+v.name+')':' (không có giọng tiếng Việt)')+(aiHost()?' · AI chưa dùng được':' · mở bằng link Apps Script mới có giọng AI'));if(!v){$('#novoice').hidden=false;return ended(sayNo)}const mine=sayNo,u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=st==='khen'?.88:.66;u.pitch=st==='khen'?1.4:1.25;u.onstart=()=>duck(.025);u.onend=u.onerror=()=>ended(mine);synth.speak(u)}
+function vstat(m){const e=$('#vstat');if(e)e.textContent='Bản 14/12 07:00 · Giọng đọc: '+m}
 function playClip(buf){toast();vstat('AI (giọng nữ Gemini) ✅');const n=ac.createBufferSource();n.buffer=buf;n.connect(ac.destination);n.onended=()=>{if(playing===n){playing=null;ended(sayNo)}};playing=n;duck(.025);n.start()}
 let toastT=0;function toast(m,ms){const e=$('#aitoast');if(!m){e.hidden=true;return}e.textContent=m;e.hidden=false;clearTimeout(toastT);if(ms)toastT=setTimeout(()=>e.hidden=true,ms)}
-const pend=new Map(),VOICE_VER='v3';
+const pend=new Map(),VOICE_VER='v4';
 const idb=(()=>{let db;const open=()=>db||(db=new Promise((ok,no)=>{try{const r=indexedDB.open('dkb-giong',1);r.onupgradeneeded=()=>r.result.createObjectStore('c');r.onsuccess=()=>ok(r.result);r.onerror=()=>no()}catch(e){no()}}));
   return{get:k=>open().then(d=>new Promise(ok=>{try{const q=d.transaction('c').objectStore('c').get(k);q.onsuccess=()=>ok(q.result||null);q.onerror=()=>ok(null)}catch(e){ok(null)}})).catch(()=>null),
         set:(k,v)=>open().then(d=>{const s=d.transaction('c','readwrite').objectStore('c');s.put(v,k);const c=s.count();c.onsuccess=()=>{if(c.result>600)s.clear()}}).catch(()=>0)}})();
@@ -725,6 +725,81 @@ const RDG=[['sầu ','r','iêng','🍈'],['','gi','ấc ngủ','😴'],['cái ',
 function qRDG(){const w=pickD(RDG,x=>(x[0]+x[2]).length);return Q('Điền r, d hay gi?',pic(w[3])+'<div class="big">'+w[0]+'…'+w[2]+'</div>',w[1],['r','d','gi'].filter(x=>x!==w[1]),{say:w[0]+w[1]+w[2]})}
 const CLOZE=[['Mưa rơi ___ trên mái tôn.','lộp độp','xào xạc','róc rách'],['Con mèo ___ cây cau.','trèo','bơi','lái'],['Bà em đã nghỉ ___.','hưu','hươu','hiu'],['Bé ___ tay trước khi ăn.','rửa','dửa','giửa'],['Chú bộ đội canh ___ biển đảo.','giữ','dữ','rữ'],['Cả lớp hăng say ___.','học tập','đi ngủ','chơi trốn'],['Con thuyền căng ___ ra khơi.','buồm','buồn','buôm'],['Quả ___ treo trên cây.','chuông','chuôn','chuôm'],['Mẹ nấu xôi ___ rất thơm.','nếp','nép','nếc'],['Bố em là bộ ___.','đội','đọi','đôi'],['Em ngắm trăng ___ đêm Trung thu.','rằm','rằn','rầm'],['Chị Khánh ___ giải Nhất cuộc thi vẽ.','đoạt','đoặt','đoạc']];
 function qCloze(){const w=pickD(CLOZE,x=>x[0].length);return Q('Chọn từ điền vào chỗ trống',big(w[0].replace('___','…')),w[1],[w[2],w[3]],{say:w[0].replace('___',w[1]),hint:'Con đọc cả câu rồi chọn từ hợp nhất nhé'})}
+/* ===== bổ sung từ phiếu ôn tập mới ===== */
+function qOp(){const a=rnd(1,10),b=rnd(1,10),add=Math.random()<.5;if(add&&a+b>10||!add&&b>a)return qOp();const c=add?a+b:a-b;if(L3(1,1,0)&&a===b&&!add)return qOp();
+  return Q('Điền dấu + hoặc − vào ô trống',big(a+' □ '+b+' = '+c),add?'+':'−',[add?'−':'+'],{hint:'Con thử từng dấu xem dấu nào cho kết quả đúng nhé'})}
+function qMiss3(){for(;;){const a=rnd(1,9),b=rnd(1,9),c=rnd(0,10);if(Math.random()<.6){if(a+b<=10&&a+b-c>=0&&a+b-c<=10)return Q('Số nào điền vào ô □?',big(a+' + '+b+' − □ = '+c),a+b-c,oth(a+b-c),{hint:'Tính '+a+' + '+b+' trước, rồi tìm số cần trừ'})}else if(a>=b&&a-b+c<=10&&a-b>=0&&c>=0){return Q('Số nào điền vào ô □?',big(a+' − '+b+' + □ = '+(a-b+c)),c,oth(c),{hint:'Tính '+a+' − '+b+' trước, rồi tìm số cần cộng'})}}}
+function qFamily(){const a=rnd(1,9),b=rnd(1,10-a),c=a+b,all=[a+' + '+b+' = '+c,b+' + '+a+' = '+c,c+' − '+a+' = '+b,c+' − '+b+' = '+a],ok=pick(all);
+  const w=[ok.replace(/= (\d+)$/,(m,x)=>'= '+(+x+1)),a+' + '+c+' = '+b].filter(x=>x!==ok&&!all.includes(x));
+  return Q('Phép tính nào đúng với các số '+[a,b,c].sort((x,y)=>x-y).join(', ')+'?',big([a,b,c].sort((x,y)=>x-y).join(' , ')),ok,w.slice(0,2),{hint:'Số lớn nhất là kết quả của phép cộng; trong phép trừ, số lớn nhất đứng đầu'})}
+function qPyramid(){const lvl=L3(2,2,3);let b,m,t,cells;
+  if(lvl===2){const x=rnd(0,5),y=rnd(0,10-x);b=[x,y];t=x+y;cells=[[t],[x,y]]}
+  else{for(;;){const x=rnd(0,4),y=rnd(0,4),z=rnd(0,4);if(x+2*y+z<=10&&x+2*y+z>0){b=[x,y,z];m=[x+y,y+z];t=x+2*y+z;cells=[[t],m,b];break}}}
+  const flat=cells.flat(),h=rnd(0,flat.length-1),ans=flat[h];let k=-1;
+  const rows=cells.map(r=>'<div style="display:flex;gap:6px;justify-content:center">'+r.map(v=>{k++;return '<span style="min-width:46px;padding:8px 6px;border:3px solid #16365a;border-radius:10px;background:'+(k===h?'#ffe08a':'#fff')+';font:800 26px Baloo 2,sans-serif">'+(k===h?'?':v)+'</span>'}).join('')+'</div>').join('');
+  return Q('Số nào điền vào ô ? trong tháp?',big('')+'<div style="display:flex;flex-direction:column;gap:6px;margin:6px 0">'+rows+'</div>',ans,oth(ans),{hint:'Số ở trên bằng tổng hai số ngay bên dưới'})}
+function qPicExpr(){const add=Math.random()<.5,[e1,e2]=pick([['🍎','🍐'],['🐥','🐤'],['🌼','🌷'],['⭐','🌙']]);let a,b;if(add){a=rnd(1,8);b=rnd(1,Math.min(9,10-a))}else{a=rnd(3,10);b=rnd(1,a-1)}
+  const f=(p,o,q)=>p+(o?' + ':' − ')+q+' = '+(o?p+q:p-q),h=add?'<div style="font-size:34px;line-height:1.3">'+e1.repeat(a)+' + '+e2.repeat(b)+'</div>':'<div style="font-size:34px;line-height:1.3">'+e1.repeat(a-b)+'<span style="opacity:.35;filter:grayscale(1)">'+e1.repeat(b)+'</span></div><p class="story">Các hình mờ là hình đã bớt đi.</p>';
+  return Q('Chọn phép tính đúng với hình',h,f(a,add,b),[f(a,!add,b),f(a,add,b+1)],{hint:add?'Gộp hai nhóm lại thì cộng':'Bớt đi thì trừ'})}
+const mk=(l,o)=>l.map(x=>[...x,o]);
+const SPG=[...mk([['','gh','ế đá','🪑'],['nhà ','g','a','🚉'],['','gh','i chữ','✍️'],['con ','g','à','🐔'],['','g','ạo','🍚'],['con ','g','ấu','🐻'],['','gh','é thăm','🏠'],['cái ','g','ối','🛏️'],['','g','ỗ','🪵'],['cái ','g','ương','🪞']],['g','gh']),
+ ...mk([['','ngh','e nhạc','🎧'],['','ngh','ỉ hè','🏖️'],['củ ','ngh','ệ','🟠'],['','ng','ủ','😴'],['','ng','ô','🌽'],['con ','ng','ựa','🐴'],['','ng','ón tay','☝️'],['','ngh','ĩ','🤔'],['','ng','à voi','🐘'],['','ngh','ệ sĩ','🎨']],['ng','ngh'])];
+const SPH=mk([['','th','ỏ','🐰'],['','kh','ỉ','🐒'],['','h','ổ','🐯'],['','th','ước kẻ','📏'],['','kh','ăn','🧣'],['','h','oa','🌸'],['','th','uyền','⛵'],['','kh','oai','🍠'],['cái ','th','ìa','🥄'],['','h','ồ nước','🏞️'],['con ','kh','ủng long','🦖']],['h','th','kh']);
+const SPL=mk([['','l','á','🍃'],['','l','úa','🌾'],['','l','ọ hoa','💐'],['con ','l','ợn','🐖'],['','n','ón','👒'],['','n','ồi','🍲'],['','n','ơ','🎀'],['','n','ến','🕯️'],['','n','ước','💧'],['','l','ửa','🔥'],['','n','ắng','☀️']],['l','n']);
+const SPV=mk([['con ','v','ịt','🦆'],['','v','ở','📒'],['con ','d','ê','🐐'],['đôi ','d','ép','🩴'],['','gi','ường','🛏️'],['','gi','ấy','📄'],['','gi','ó','💨'],['','v','áy','👗'],['','gi','ày','👟'],['con ','v','ẹt','🦜']],['v','d','gi']);
+const qSp=(list,title)=>()=>{const w=pickD(list,x=>(x[0]+x[2]).length),o=w[4];return Q(title(o),pic(w[3])+'<div class="big">'+w[0]+'…'+w[2]+'</div>',w[1],o.filter(x=>x!==w[1]),{say:w[0]+w[1]+w[2],hint:'Con đọc to cả từ rồi chọn nhé'})};
+const ttl=o=>'Điền '+o.join(', ')+'?';
+const qGNG=qSp(SPG,ttl),qHTK=qSp(SPH,ttl),qLN=qSp(SPL,ttl),qVDG=qSp(SPV,ttl);
+const VAN3=[['chủ nh','ật','ặt','','📅'],['tia s','ét','êt','','⚡'],['trời r','ét','êt','','🥶'],['con v','ẹt','ệt','','🦜'],['k','ết','ét',' bạn','👫'],['chữ vi','ết','ét','','✍️'],['m','ứt','út',' tết','🍬'],['h','út','ứt',' bụi','🧹'],['lũ l','ụt','ựt','','🌊'],['chim c','út','ứt','','🐦'],['d','ệt','ệc',' vải','🧵'],['b','ắt','ất',' tay','🤝']];
+const qVan3=()=>letters(pickD(VAN3,w=>(w[0]+w[1]+w[3]).length),'Chọn vần đúng');
+TONE.push(['🐦','chim sẻ','chim sẽ'],['🧺','cái rổ','cái rỗ'],['🥛','sữa chua','sứa chua'],['🍅','cà chua','cà trua'],['🩺','y tế','i tế'],['🎁','quà','qùa'],['🦁','sư tử','sư tữ'],['🐟','cá rô','cá rỗ']);
+SENT.push('Mẹ đưa em tới trường.','Quả táo này rất ngọt.','Bố em là một kĩ sư.','Bé đang nắn nót tập viết.','Đàn chim bay đi tìm nơi tránh rét.','Chim hót líu lo trên cành.','Em đi câu cá cùng ba.','Bà kể chuyện cho bé nghe.','Em thương bố mẹ.','Các bạn đang tập thể dục.','Bạn Nam mặc áo ấm.','Bông hoa này rất đẹp.','Chíp thích đọc truyện cổ tích.','Em giúp mẹ quét nhà.','Em học bài rất chăm chỉ.','Cô giáo giảng bài rất hay.','Ông rất thích ăn phở bò.','Sân trường có nhiều cây xanh.','Minh là bạn thân của em.','Hôm nay em đến trường.');
+STORIES2.push(
+ {t:'Thỏ con có đôi tai dài. Các bạn chê tai thỏ xấu nên thỏ buồn lắm. Một hôm, cả nhóm đi chơi xa và lạc đường. Thỏ nghe được tiếng bố gọi từ xa, cả nhóm theo tiếng gọi về nhà. Từ đó thỏ yêu đôi tai của mình.',q:[['Vì sao thỏ buồn?','các bạn chê tai thỏ xấu','không được đi chơi','bị ốm'],['Chuyện gì xảy ra khi cả nhóm đi chơi xa?','lạc đường','gặp nhiều bạn mới','bị ngã'],['Nhờ đâu cả nhóm tìm được đường về?','thỏ nghe được tiếng bố gọi','có bác gấu dẫn đường','nhìn thấy ngôi sao'],['Câu chuyện khuyên ta điều gì?','mỗi người đều có điểm đáng quý','nên chê bạn','chỉ cần chơi giỏi']]},
+ {t:'Ngày đầu đi học, Nam rất lo lắng. Mẹ đặt một nụ hôn vào bàn tay Nam và dặn: Khi lo lắng, con hãy áp bàn tay này lên má. Nam thấy thật ấm áp và mỉm cười. Nam cũng đặt một nụ hôn vào bàn tay mẹ rồi chào mẹ vào lớp.',q:[['Ngày đầu đi học, Nam thế nào?','lo lắng','vui sướng','buồn ngủ'],['Mẹ dặn Nam điều gì?','lo lắng thì áp bàn tay lên má','phải ăn thật nhiều','phải chạy thật nhanh'],['Trước khi vào lớp, Nam làm gì?','đặt nụ hôn vào bàn tay mẹ','khóc to','chạy đi chơi']]},
+ {t:'Sáng sớm, tiếng chim hót trong trẻo đánh thức bé. Bé bước ra vườn và hít thở không khí trong lành. Bé chợt nhận ra khu vườn nhỏ nhà mình hôm nay thật đẹp.',q:[['Điều gì đánh thức bé?','tiếng chim hót','tiếng gà gáy','tiếng mưa rơi'],['Bé bước ra đâu?','vườn','sân trường','con đường'],['Cảnh vật được tả vào lúc nào?','sáng sớm','giữa trưa','chiều tối']]},
+ {t:'Gió rất kiêu ngạo, cho rằng mình mạnh nhất. Mặt Trời thách Gió làm một người đi đường cởi áo. Gió thổi mạnh, người ấy càng khép chặt áo. Mặt Trời tỏa nắng ấm, người ấy thấy nóng và cởi áo ra.',q:[['Mặt Trời thách Gió điều gì?','làm người đi đường cởi áo','thổi bay cánh diều','làm trời mưa'],['Gió thổi mạnh thì người đi đường làm gì?','khép chặt áo','cởi áo ra','chạy đi'],['Mặt Trời làm cách nào để người ấy cởi áo?','tỏa nắng ấm','thổi gió mát','làm mưa rơi']]});
+/* ===== bổ sung từ đề kiểm tra mới ===== */
+function qHouse(){const R=rnd(4,10),cells=[],mk2=()=>{const a=rnd(0,R);return[a,R-a]};const r1=mk2(),r2=mk2(),all=[r1,r2],h=rnd(0,1),k=rnd(0,1),ans=all[h][k];
+  const box=(v,hid)=>'<span style="min-width:44px;padding:8px 6px;border:3px solid #16365a;background:'+(hid?'#ffe08a':'#fff')+';font:800 24px Baloo 2,sans-serif;display:inline-block">'+(hid?'?':v)+'</span>';
+  const row=(r,i)=>'<div style="display:flex;justify-content:center">'+r.map((v,j)=>box(v,i===h&&j===k)).join('')+'</div>';
+  const html='<div style="margin:6px auto;width:max-content"><div style="background:#f6a6a6;clip-path:polygon(50% 0,100% 100%,0 100%);padding:34px 30px 6px;font:800 26px Baloo 2,sans-serif;text-align:center;border-radius:6px">'+R+'</div>'+row(r1,0)+row(r2,1)+'</div>';
+  return Q('Số nào điền vào ô ? trong ngôi nhà số '+R+'?',html,ans,oth(ans),{hint:'Hai số trong cùng một tầng cộng lại bằng số trên mái nhà ('+R+')'})}
+function svgShape(t,c,s=34){const m={tam:'<path d="M'+s/2+' 3L'+(s-2)+' '+(s-3)+'H2Z"/>',vuong:'<rect x="4" y="4" width="'+(s-8)+'" height="'+(s-8)+'"/>',tron:'<circle cx="'+s/2+'" cy="'+s/2+'" r="'+(s/2-3)+'"/>',cn:'<rect x="1" y="9" width="'+(s-2)+'" height="'+(s-18)+'"/>'};return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 '+s+' '+s+'" fill="'+c+'" stroke="#16365a" stroke-width="2" style="margin:2px">'+m[t]+'</svg>'}
+const SHN={tam:'hình tam giác',vuong:'hình vuông',tron:'hình tròn',cn:'hình chữ nhật'},SHC={tam:'#f6a6a6',vuong:'#9fd3ff',tron:'#ffe08a',cn:'#a8e6b0'};
+function qShapeCount(){const kinds=mix(['tam','vuong','tron','cn']).slice(0,L3(2,3,4)),cnt=kinds.map(()=>rnd(1,3)),tgt=rnd(0,kinds.length-1);const list=mix(kinds.flatMap((k,i)=>Array(cnt[i]).fill(k)));
+  return Q('Có bao nhiêu '+SHN[kinds[tgt]]+'?','<div style="max-width:260px;margin:auto">'+list.map(k=>svgShape(k,SHC[k])).join('')+'</div>',cnt[tgt],[...new Set([...oth(cnt[tgt]),cnt[tgt]+1,cnt[tgt]+2,cnt[tgt]+3].filter(x=>x>0&&x!==cnt[tgt]))].slice(0,2),{hint:'Đếm từng hình cùng loại nhé'})}
+function qPattern(){const sh=['🔺','🟢','🟦','🟧','⭐'],pat=mix(sh).slice(0,2),unit=pick([[0,1,1],[0,0,1],[0,1]]).map(i=>pat[i]),seq=[];for(let i=0;i<8;i++)seq.push(unit[i%unit.length]);const h=rnd(4,7),ans=seq[h];
+  return Q('Hình nào đặt vào dấu ? cho đúng quy luật?','<div style="font-size:30px;line-height:1.5">'+seq.map((x,i)=>i===h?'<b style="font-size:34px">❓</b>':x).join(' ')+'</div>',ans,sh.filter(x=>x!==ans).slice(0,2),{hint:'Tìm nhóm hình lặp đi lặp lại'})}
+function qCountPick(){const n=rnd(3,10),ns=[n];while(ns.length<3){const x=rnd(2,10);if(!ns.includes(x))ns.push(x)}const e=pick(['⭐','🌸','🍎','🐥','🎈']);const f=x=>e.repeat(x);return Q('Hình nào có '+n+' '+({'⭐':'ngôi sao','🌸':'bông hoa','🍎':'quả táo','🐥':'chú gà','🎈':'quả bóng bay'})[e]+'?','',f(n),ns.filter(x=>x!==n).map(f),{hint:'Đếm từng hình trong mỗi ô nhé'})}
+function qMoreThan(){const a=rnd(1,5),b=rnd(1,5),pair=(x,y)=>'🌸'.repeat(x)+' | '+'🍊'.repeat(y);const want=Math.random()<.5;const ok=want?[a+rnd(1,4),a]:[b,b+rnd(1,4)],bad=[];while(bad.length<2){const x=rnd(1,8),y=rnd(1,8);if((want?x<=y:x>=y)&&!bad.some(z=>z[0]===x&&z[1]===y))bad.push([x,y])}
+  return Q('Hình nào có số '+(want?'bông hoa nhiều hơn số quả cam':'quả cam nhiều hơn số bông hoa')+'?','',pair(...ok),bad.map(z=>pair(...z)),{hint:'Đếm hoa và cam ở từng ô rồi so sánh'})}
+function qSeqPick(){const up=Math.random()<.5,mk3=()=>mix([0,1,2,3,4,5,6,7,8,9,10]).slice(0,4),s=mk3().sort((a,b)=>a-b),ok=(up?s:[...s].reverse()).join(', '),bad=new Set();while(bad.size<2){const c=mix(mk3());const t=c.join(', ');const sorted=[...c].sort((a,b)=>a-b);if(t!==sorted.join(', ')&&t!==[...sorted].reverse().join(', '))bad.add(t)}
+  return Q('Dãy số nào được xếp theo thứ tự từ '+(up?'bé đến lớn':'lớn đến bé')+'?','',ok,[...bad],{hint:'Xem số đầu tiên và các số sau tăng hay giảm nhé'})}
+function qEqRes(){const r=rnd(2,9),mkE=(v)=>rexpr(3).v===v?null:0;const ex=[];let g=0;const same=[];while(!same.length&&g++<500){const e=rexpr(3);if(e.v===r)same.push(e.s)}const bad=new Set();g=0;while(bad.size<2&&g++<900){const e=rexpr(3);if(e.v!==r)bad.add(e.s)}
+  return Q('Phép tính nào có kết quả bằng '+r+'?','',same[0],[...bad],{hint:'Tính từng phép tính rồi so với '+r})}
+function qMore(){const k=rnd(2,8),more=Math.random()<.5;let ok;const bad=[];ok=more?rnd(k+1,10):rnd(0,k-1);while(bad.length<2){const x=rnd(0,10);if((more?x<=k:x>=k)&&!bad.includes(x))bad.push(x)}
+  return Q('Số nào '+(more?'lớn hơn ':'bé hơn ')+k+'?',big(String(k)),ok,bad,{hint:more?'Số lớn hơn '+k+' đứng sau '+k+' khi đếm':'Số bé hơn '+k+' đứng trước '+k+' khi đếm'})}
+function qOp3(){for(let g=0;g<500;g++){const a=rnd(1,9),b=rnd(1,9),c=rnd(1,9),o1=pick(['+','−']),o2=pick(['+','−']),f=(x,p,y)=>p==='+'?x+y:x-y,v=f(f(a,o1,b),o2,c);if(v<0||v>10)continue;const hit=[];for(const p of['+','−'])for(const q of['+','−'])if(f(f(a,p,b),q,c)===v)hit.push(p+' , '+q);if(hit.length!==1)continue;if(f(a,o1,b)<0)continue;const all=['+ , +','+ , −','− , +','− , −'];const ok=o1+' , '+o2;return Q('Điền hai dấu + hoặc − vào các ô trống',big(a+' □ '+b+' □ '+c+' = '+v),ok,all.filter(x=>x!==ok).slice(0,2),{hint:'Con thử từng cặp dấu, tính từ trái sang phải nhé'})}return qOp()}
+const THREE=[['🎲','khối lập phương'],['🧊','khối lập phương'],['🧱','khối hộp chữ nhật'],['📦','khối hộp chữ nhật'],['⚽','khối cầu'],['🏀','khối cầu'],['🎾','khối cầu'],['🥫','khối trụ'],['🛢️','khối trụ'],['🌍','khối cầu'],['🏐','khối cầu'],['🥁','khối trụ'],['🧻','khối trụ']];
+function qThree(){const t=pick(THREE),others=mix(THREE.filter(x=>x[1]!==t[1])),pickO=[others[0]];for(const x of others)if(x[1]!==pickO[0][1]&&pickO.length<2)pickO.push(x);
+  return Q('Đồ vật nào có dạng '+t[1]+'?','',t[0],pickO.map(x=>x[0]),{hint:'Hộp xúc xắc có 6 mặt vuông bằng nhau. Quả bóng tròn như quả cầu'})}
+const NUMW=['không','một','hai','ba','bốn','năm','sáu','bảy','tám','chín','mười'];
+function qNumWord(){const n=rnd(0,10),a=Math.random()<.5,o=mix([...Array(11).keys()].filter(x=>x!==n)).slice(0,2);return a?Q('Số '+n+' đọc là gì?',big(String(n)),NUMW[n],o.map(x=>NUMW[x]),{say:NUMW[n]}):Q('Số "'+NUMW[n]+'" viết là gì?',big(NUMW[n]),n,o,{say:NUMW[n]})}
+/* Tiếng Việt */
+VAN3.push(['b','àn','àng',' ghế','🪑'],['cây b','àng','àn','','🌳'],['hoa l','an','ang','','🌸'],['l','àng','àn',' xóm','🏘️'],['con l','ươn','ương','','🐍'],['con đ','ường','ườn','','🛣️'],['v','ườn','ường',' rau','🥬'],['mái tr','ường','ườn','','🏫'],['quả x','oài','oải','','🥭'],['con th','uyền','uyên','','⛵'],['con h','ươu','ưu','','🦌']);
+CLOZE.push(['Đàn chim hót ___ trên cành.','ríu rít','thơm ngát','xanh mát'],['Hoa lan tỏa hương ___.','thơm ngát','ríu rít','chăm chỉ'],['Bạn Mai học bài rất ___.','chăm chỉ','xanh mát','thơm ngát'],['Hàng cây trước cổng trường ___.','xanh mát','chăm chỉ','ríu rít']);
+STORIES.push(
+ {t:'Bố mua cho Giang quyển vở mới, bìa có chiếc nhãn rất đẹp. Giang lấy bút, nắn nót ghi tên trường, tên lớp và tên của em. Bố khen Giang đã tự ghi được nhãn vở.',q:[['Bố mua cho Giang cái gì?','quyển vở mới','chiếc cặp mới','đôi dép mới'],['Giang ghi gì lên nhãn vở?','tên trường, tên lớp, tên em','tên của bố','tên cô giáo'],['Vì sao bố khen Giang?','Giang tự ghi được nhãn vở','Giang ăn nhiều','Giang đi ngủ sớm']]},
+ {t:'Thỏ mẹ bảo thỏ anh đi hái nấm, thỏ em đi hái hoa. Thỏ em hái hoa xong chạy về ngay. Thỏ anh về muộn vì còn giúp cô gà tìm con bị lạc. Thỏ mẹ nói: Hai con đều ngoan, nhưng thỏ anh đáng khen hơn vì biết giúp đỡ mọi người.',q:[['Thỏ mẹ bảo thỏ em đi làm gì?','hái hoa','hái nấm','tìm gà con'],['Vì sao thỏ anh về muộn?','giúp cô gà tìm con','mải chơi','bị lạc đường'],['Câu chuyện khuyên em điều gì?','biết giúp đỡ mọi người','hái thật nhiều nấm','về nhà thật sớm']]});
+/* English */
+const ENE=n=>EN.find(w=>w[1]===n)[2],HAVE=['ball','bike','book','car','cat','dog','pen','bag','hat','horse','goat','duck'],LIKE=['cake','chips','fish','milk','chicken'];
+function qEnTick(){const fr=pick([['I have a ',HAVE],['This is a ',HAVE],['I like ',LIKE]]),w=pick(fr[1]),ok=Math.random()<.5,shown=ok?w:pick(fr[1].filter(x=>x!==w)),s=fr[0]+shown+'.';
+  return Q('Hình và câu có khớp nhau không?',pic(ENE(w))+'<div class="big">'+s+'</div>',ok?'Đúng ✔':'Sai ✘',[ok?'Sai ✘':'Đúng ✔'],{say:s,lang:'en'})}
+function qEnFill(){const fr=pick([['I have a ___.',HAVE],['This is my ___.',HAVE],['I like ___.',LIKE]]),w=pick(fr[1]),o=mix(fr[1].filter(x=>x!==w)).slice(0,2);
+  return Q('Chọn từ điền vào chỗ trống',pic(ENE(w))+'<div class="big">'+fr[0].replace('___','…')+'</div>',w,o,{say:fr[0].replace('___',w),lang:'en'})}
+function qEnLetter2(){const w=pick(EN.filter(x=>x[1].length>=3&&x[1].length<=7&&!x[1].includes(' '))),s=w[1],vow='aeiou',idx=[...s].map((c,i)=>i).filter(i=>i>0&&vow.includes(s[i]));const i=idx.length?pick(idx):s.length-1,c=s[i],pool=vow.includes(c)?vow:'bcdfghklmnprstw';
+  return Q('Điền chữ cái còn thiếu',pic(w[2])+'<div class="big">'+s.slice(0,i)+'_'+s.slice(i+1)+'</div>',c,mix([...pool].filter(x=>x!==c)).slice(0,2),{say:s,lang:'en'})}
 const G=(s,t,i,n,d,gen)=>({s,t,i,n,d,make:()=>uniq(gen,10),show:quiz});
 Object.assign(GAMES,{
  tmiss:G('T',1,'🕵️','Tìm số trong ô □','Điền số còn thiếu',qMissing),
@@ -740,6 +815,30 @@ Object.assign(GAMES,{
  vck:G('V',1,'🧩','Điền c, k hay qu?','Chọn chữ cái đúng',qCK),
  vrdg:G('V',1,'🌿','Điền r, d hay gi?','Chọn chữ cái đúng',qRDG),
  vcloze:G('V',1,'✍️','Điền từ vào câu','Chọn từ hợp nhất',qCloze),
+ topp:G('T',1,'➕','Điền dấu + hay −','Chọn dấu đúng',qOp),
+ tmiss3:G('T',1,'🔍','Số bí ẩn hai bước','a + b − □ = c',qMiss3),
+ tfamily:G('T',1,'👨‍👩‍👧','Gia đình phép tính','Cộng và trừ cùng ba số',qFamily),
+ tpyramid:G('T',1,'🔼','Tháp số','Tổng hai ô bên dưới',qPyramid),
+ tpicexpr:G('T',1,'🖼️','Nhìn hình chọn phép tính','Cộng hay trừ?',qPicExpr),
+ vgngh:G('V',1,'🔤','Điền g, gh, ng, ngh','Chọn chữ đúng',qGNG),
+ vhthkh:G('V',1,'🐒','Điền h, th, kh','Chọn chữ đúng',qHTK),
+ vln:G('V',1,'🌾','Điền l hay n','Chọn chữ đúng',qLN),
+ vvdg:G('V',1,'🦆','Điền v, d, gi','Chọn chữ đúng',qVDG),
+ vvan3:G('V',1,'🎼','Vần ăt-ât, et-êt, ut-ưt','Chọn vần đúng',qVan3),
+ thouse:G('T',1,'🏠','Nhà số','Tìm số trong ngôi nhà',qHouse),
+ tshapecount:G('T',1,'🔷','Đếm các hình','Tam giác, vuông, tròn…',qShapeCount),
+ tpattern:G('T',1,'🧩','Quy luật hình','Hình nào tiếp theo?',qPattern),
+ tcountpick:G('T',1,'🌟','Hình nào có mấy?','Chọn đúng số lượng',qCountPick),
+ tmorethan:G('T',1,'🌸','Nhiều hơn, ít hơn','So sánh hoa và cam',qMoreThan),
+ tseqpick:G('T',1,'📶','Dãy số xếp đúng','Bé đến lớn, lớn đến bé',qSeqPick),
+ teqres:G('T',1,'🎯','Kết quả bằng bao nhiêu?','Chọn phép tính đúng',qEqRes),
+ tmore:G('T',1,'⚖️','Lớn hơn, bé hơn','Chọn số thích hợp',qMore),
+ top3:G('T',1,'➖','Hai dấu + hoặc −','Điền hai ô trống',qOp3),
+ tthree:G('T',1,'🎲','Khối hình quanh em','Khối lập phương, cầu…',qThree),
+ tnumword:G('T',1,'🗣️','Đọc và viết số','Số và chữ',qNumWord),
+ entick:G('E',0,'✔️','Tick or cross','Hình và câu khớp không?',qEnTick),
+ enfill:G('E',0,'✍️','Fill the blank','Chọn từ điền chỗ trống',qEnFill),
+ enletter2:G('E',0,'🔡','Missing letter','Điền chữ còn thiếu',qEnLetter2),
  position:G('T',1,'🧭','Bạn đứng ở đâu?','Trái, phải, trên, dưới',qPosition),
  tens:G('T',2,'🧮','Chục và đơn vị','Đọc, viết số đến 100',qTens),
  bignum:G('T',2,'⚖️','So sánh số lớn','Liền trước, liền sau',qBig),
@@ -991,10 +1090,10 @@ function qCmp(){const m=L3(5,10,10);let a=rnd(0,m),b=rnd(0,m);if(DIF>=0&&DIF<.34
 function qSplit(){const t=rnd(L3(3,5,7),L3(5,8,10)),p=rnd(1,t-1);return Q('Số cần điền là?',big(t+' gồm '+p+' và …'),t-p,near(t-p).filter(x=>x!==t-p))}
 function qShape(){const names=Object.keys(SHAPES),n=pick(names);return Q('Đâu là '+n+'?','',n,names.filter(x=>x!==n),{label:v=>SHAPES[v]})}
 const fromStory=list=>()=>{const st=pickD(list,x=>x.t.length),q=pick(st.q);return Q(q[0],'<div class="story">'+st.t+'</div>',q[1],q.slice(2))};
-const BANK={T1:[qSum,qSum,qSum,qCmp,qSplit,qShape,qPosition,qMissing,qTF,qCmp3,qCalc3,qChain,qExtreme,qSeq,qBetween,qTri,qPExpr],T2:[qTens,qBig,qRocket,qRocket,qRuler,qClock,qWeek,qProblem],
+const BANK={T1:[qSum,qSum,qSum,qCmp,qSplit,qShape,qPosition,qMissing,qTF,qCmp3,qCalc3,qChain,qExtreme,qSeq,qBetween,qTri,qPExpr,qOp,qMiss3,qFamily,qPyramid,qPicExpr,qHouse,qShapeCount,qPattern,qCountPick,qMoreThan,qSeqPick,qEqRes,qMore,qOp3,qThree,qNumWord],T2:[qTens,qBig,qRocket,qRocket,qRuler,qClock,qWeek,qProblem],
  V1:[fromList('Chọn chữ đúng',WORDS),fromList('Chọn chữ đúng',WORDS),fromList('Chọn vần đúng',VAN),fromList('Chọn vần đúng',VAN),fromStory(STORIES)],
- V2:[qVan2,qVan2,qChtr,qTone,qCK,qRDG,qCloze,fromStory(STORIES2)],E1:[qLook,qListen,qLetter],E2:[qLook,qListen,qLetter,qCount]};
-const KIND={qMissing:'Tìm số còn thiếu',qTF:'Đúng hay sai',qCmp3:'So sánh phép tính',qCalc3:'Tính nhiều bước',qChain:'Chuỗi phép tính',qExtreme:'Lớn nhất, bé nhất',qSeq:'Dãy số',qBetween:'Số ở giữa',qTri:'Đếm hình tam giác',qPExpr:'Chọn phép tính đúng',qCK:'c, k, qu',qRDG:'r, d, gi',qCloze:'Điền từ vào câu',qSum:'Cộng, trừ',qCmp:'So sánh số',qSplit:'Tách và gộp số',qShape:'Hình phẳng, hình khối',qPosition:'Trái, phải, trên, dưới',qTens:'Chục và đơn vị',qBig:'So sánh số lớn',qRocket:'Cộng, trừ đến 100',qRuler:'Đo độ dài',qClock:'Xem giờ',qWeek:'Thứ, ngày',qProblem:'Toán có lời văn',qVan2:'Vần khó',qChtr:'ch/tr, s/x',qTone:'Hỏi hay ngã',qLook:'Nhìn hình chọn từ',qListen:'Nghe chọn từ',qLetter:'Chữ cái đầu',qCount:'Đếm số tiếng Anh'};
+ V2:[qVan2,qVan2,qChtr,qTone,qCK,qRDG,qCloze,qGNG,qHTK,qLN,qVDG,qVan3,qVan3,fromStory(STORIES2)],E1:[qLook,qListen,qLetter,qEnTick,qEnFill,qEnLetter2],E2:[qLook,qListen,qLetter,qCount,qEnTick,qEnFill,qEnLetter2]};
+const KIND={qHouse:'Nhà số',qShapeCount:'Đếm các hình',qPattern:'Quy luật hình',qCountPick:'Hình nào có mấy',qMoreThan:'Nhiều hơn, ít hơn',qSeqPick:'Dãy số xếp đúng',qEqRes:'Kết quả bằng bao nhiêu',qMore:'Lớn hơn, bé hơn',qOp3:'Điền hai dấu',qThree:'Khối hình',qNumWord:'Đọc và viết số',qEnTick:'Tick or cross',qEnFill:'Fill the blank',qEnLetter2:'Missing letter',qOp:'Điền dấu + hay −',qMiss3:'Số bí ẩn hai bước',qFamily:'Gia đình phép tính',qPyramid:'Tháp số',qPicExpr:'Nhìn hình chọn phép tính',qGNG:'g, gh, ng, ngh',qHTK:'h, th, kh',qLN:'l, n',qVDG:'v, d, gi',qVan3:'Vần ăt, ât, et, êt, ut, ưt',qMissing:'Tìm số còn thiếu',qTF:'Đúng hay sai',qCmp3:'So sánh phép tính',qCalc3:'Tính nhiều bước',qChain:'Chuỗi phép tính',qExtreme:'Lớn nhất, bé nhất',qSeq:'Dãy số',qBetween:'Số ở giữa',qTri:'Đếm hình tam giác',qPExpr:'Chọn phép tính đúng',qCK:'c, k, qu',qRDG:'r, d, gi',qCloze:'Điền từ vào câu',qSum:'Cộng, trừ',qCmp:'So sánh số',qSplit:'Tách và gộp số',qShape:'Hình phẳng, hình khối',qPosition:'Trái, phải, trên, dưới',qTens:'Chục và đơn vị',qBig:'So sánh số lớn',qRocket:'Cộng, trừ đến 100',qRuler:'Đo độ dài',qClock:'Xem giờ',qWeek:'Thứ, ngày',qProblem:'Toán có lời văn',qVan2:'Vần khó',qChtr:'ch/tr, s/x',qTone:'Hỏi hay ngã',qLook:'Nhìn hình chọn từ',qListen:'Nghe chọn từ',qLetter:'Chữ cái đầu',qCount:'Đếm số tiếng Anh'};
 function examList(){const gens=mix(BANK[exS+exT]);let i=0;enTerm=exT;return uniq(()=>{const g=gens[i++%gens.length],q=g();q.kind=KIND[g.name]||(/^Chọn (chữ|vần)/.test(q.q)?q.q:'Đọc hiểu');return q},10)}
 function examNote(score,name,prev){
   const nm=name.split(' học')[0];
