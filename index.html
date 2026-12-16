@@ -303,7 +303,7 @@ footer{padding:0 14px 28px;font-size:14px;color:var(--soft);text-align:center}
 </main>
 <footer><div class="foot"><div><h4><svg class="lg" viewBox="0 0 120 120" aria-hidden="true"><use href="#dino"/></svg> StudyDino</h4><p>Học mà chơi, chơi mà học. Nội dung bám sát môn Toán, Tiếng Việt, Tiếng Anh lớp 1 (bộ sách Kết nối tri thức), xếp từ dễ đến khó.</p></div>
 <div><h4>Đi nhanh tới</h4><div class="fl"><button data-v="ontap">📚 Bài học</button><button data-v="luyen">🎯 Ôn tập</button><button data-v="exam">📝 Thi thử</button><button data-v="parent">👨‍👩‍👧 Phụ huynh</button></div></div>
-<small id="vstat">Bản 16/12 17:00 · Giọng đọc: chưa đọc câu nào</small><small>Câu hỏi do người soạn tự biên soạn cho học sinh lớp 1. Ba mẹ nên ngồi cùng con để trò chuyện về từng câu. Kết quả chỉ lưu trên thiết bị này.</small></div></footer>
+<small id="vstat">Bản 16/12 20:00 · Giọng đọc: chưa đọc câu nào</small><small>Câu hỏi do người soạn tự biên soạn cho học sinh lớp 1. Ba mẹ nên ngồi cùng con để trò chuyện về từng câu. Kết quả chỉ lưu trên thiết bị này.</small></div></footer>
 <style>
 /* ===== Clean & Kid-Friendly Minimalist ===== */
 :root,:root[data-theme=light]{--page:#faf9f6;--sea:#f2f4f8;--card:#fff;--ink:#2b3648;--soft:#687488;--sand:#fff0c2;--line:#e8e5de;--blue:#2f73d6;--coral:#e9633f;--leaf:#1f8f5f;--shade:0 2px 10px rgba(43,54,72,.06)}
@@ -462,7 +462,7 @@ p,.story,.gloss,.examnote,li{text-wrap:pretty}
  body.playing .scene{padding:34px 28px 40px}
  #stage.duo{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:34px;row-gap:4px;align-items:center;justify-content:stretch;padding:28px 32px;min-height:440px}
  #stage.duo>*{grid-column:1;min-width:0}
- #stage.duo>.row{grid-column:2;grid-row:1/span 8;flex-direction:column;align-items:stretch;margin:0;gap:14px}
+ #stage.duo>.row{grid-column:2;flex-direction:column;align-items:stretch;margin:0;gap:14px}
  #stage.duo>.row .opt{width:100%;min-height:84px}
  #stage.duo>.row .opt.long{font-size:clamp(20px,1.8vw,26px)}
  #stage.duo>.gloss{display:none}
@@ -472,6 +472,31 @@ p,.story,.gloss,.examnote,li{text-wrap:pretty}
 }
 @media(min-width:1000px){#stage.duo .pic svg.mk{zoom:1.9}#stage.duo .pic svg.vn{zoom:1.6}}
 @media(min-width:600px) and (max-width:999px){#stage .pic svg.mk{zoom:1.3}#stage .pic svg.vn{zoom:1.2}}
+
+/* ===== chữ, số nhiều màu ===== */
+.big,.huge{text-align:center}
+.fxc{display:inline-block;text-shadow:0 4px 0 rgba(0,0,0,.13);animation:fxb 2.4s ease-in-out infinite}
+.fxc:nth-child(odd){transform:rotate(-3deg)}.fxc:nth-child(even){transform:rotate(3deg);animation-delay:.3s}
+@keyframes fxb{50%{translate:0 -5px}}
+.duoL{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;min-width:0}
+.fl{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:26px 44px;border-radius:46% 54% 50% 50%/54% 46% 54% 46%;background:radial-gradient(circle at 30% 25%,#fff8d6,#ffe2a8 55%,#ffc9de);box-shadow:inset 0 -10px 0 rgba(0,0,0,.06),0 10px 24px rgba(244,130,60,.22);margin:6px}
+.fl .L{font:800 clamp(96px,22vw,168px)/1 'Baloo 2',sans-serif;color:var(--c);-webkit-text-stroke:7px #fff;paint-order:stroke fill;text-shadow:0 9px 0 rgba(0,0,0,.2);display:inline-block;animation:flw 2.6s ease-in-out infinite;transform-origin:50% 90%}
+.fl .L.lo{font-size:clamp(84px,19vw,146px);animation-delay:.4s}
+@keyframes flw{0%,100%{transform:rotate(-5deg) translateY(0)}50%{transform:rotate(5deg) translateY(-7px)}}
+.fl .sp{position:absolute;font-style:normal;font-size:30px;animation:sp 2s ease-in-out infinite alternate}
+.fl .sp.a{left:6px;top:4px}.fl .sp.b{right:10px;top:-2px;animation-delay:.5s}.fl .sp.c{left:12px;bottom:2px;animation-delay:1s}.fl .sp.d{right:8px;bottom:0;animation-delay:1.4s}
+@keyframes sp{from{transform:scale(.8) rotate(-12deg)}to{transform:scale(1.2) rotate(12deg)}}
+@media(min-width:1000px){#stage.duo>.duoL{grid-column:1;grid-row:1}#stage.duo>.row{grid-row:1}#stage.duo .duoL>*{max-width:100%}}
+
+.pic.rowpic{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 6px;font-size:clamp(34px,9vw,54px);line-height:1.25;animation:none}
+.pic.rowpic span[style*="color:#aaa"]{font-size:.5em}
+@media(min-width:1000px){
+ #stage.duo.stack{grid-template-columns:1fr;row-gap:18px}
+ #stage.duo.stack>.duoL,#stage.duo.stack>.row{grid-column:1}
+ #stage.duo.stack>.duoL{grid-row:1}#stage.duo.stack>.row{grid-row:2;flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center}
+ #stage.duo.stack>.row .opt{width:auto;flex:1 1 170px;max-width:280px}
+ .pic.rowpic{font-size:clamp(44px,4.4vw,64px)}
+}
 </style>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -516,7 +541,7 @@ const canSay=l=>!!(voice(l)||(aiHost()&&Date.now()>aiOff));
 function ended(n){if(n!==sayNo)return;talking=false;duck(.09);const f=after;after=null;if(f)f()}
 function hush(){sayNo++;talking=false;after=null;if(playing){try{playing.stop()}catch(e){}playing=null;duck(.09)}if(synth)synth.cancel()}
 function deviceSay(t,l,st){const v=voice(l);vstat('giọng của thiết bị'+(v?' ('+v.name+')':' (không có giọng tiếng Việt)')+(aiHost()?' · AI chưa dùng được':' · mở bằng link Apps Script mới có giọng AI'));if(!v){$('#novoice').hidden=false;return ended(sayNo)}const mine=sayNo,u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=st==='khen'?.88:.66;u.pitch=st==='khen'?1.4:1.25;u.onstart=()=>duck(.025);u.onend=u.onerror=()=>ended(mine);synth.speak(u)}
-function vstat(m){const e=$('#vstat');if(e)e.textContent='Bản 16/12 17:00 · Giọng đọc: '+m}
+function vstat(m){const e=$('#vstat');if(e)e.textContent='Bản 16/12 20:00 · Giọng đọc: '+m}
 function playClip(buf){toast();vstat('AI (giọng nữ Gemini) ✅');const n=ac.createBufferSource();n.buffer=buf;n.connect(ac.destination);n.onended=()=>{if(playing===n){playing=null;ended(sayNo)}};playing=n;duck(.025);n.start()}
 let toastT=0;function toast(m,ms){const e=$('#aitoast');if(!m){e.hidden=true;return}e.textContent=m;e.hidden=false;clearTimeout(toastT);if(ms)toastT=setTimeout(()=>e.hidden=true,ms)}
 const pend=new Map(),VOICE_VER='v4';
@@ -766,7 +791,7 @@ const STORIES2=[
 /* Tiếng Anh: [bài, từ, hình] */
 /* ===== Tiếng Anh 1 – Global Success: 16 Unit ===== */
 const EN=[[1,'ball','🏀','quả bóng'],[1,'bike','🚲','xe đạp'],[1,'book','📕','quyển sách'],[2,'cake','🍰','cái bánh'],[2,'car','🚗','xe ô tô'],[2,'cat','🐱','con mèo'],[2,'cup','☕','cái chén'],[3,'apple','🍎','quả táo'],[3,'bag','👜','cái túi'],[3,'can','🥫','lon đồ uống'],[3,'hat','🎩','cái mũ'],[4,'dog','🐶','con chó'],[4,'door','🚪','cửa ra vào'],[4,'duck','🦆','con vịt'],[5,'chicken','🍗','thịt gà'],[5,'chips','🍟','khoai tây chiên'],[5,'fish','🐟','cá'],[5,'milk','🥛','sữa'],[6,'bell','🔔','cái chuông'],[6,'pen','🖊️','bút mực'],[6,'pencil','✏️','bút chì'],[6,'red','🟥','màu đỏ'],[7,'garden','🏡','khu vườn'],[7,'girl','👧','cô bé'],[7,'goat','🐐','con dê'],[8,'hair','💇','tóc'],[8,'hand','✋','bàn tay'],[8,'horse','🐴','con ngựa'],
- [9,'clock','🕒','cái đồng hồ'],[9,'lock','🔒','ổ khoá'],[9,'pot','🍲','cái nồi'],[9,'one','1️⃣','một'],[9,'two','2️⃣','hai'],[9,'three','3️⃣','ba'],[9,'four','4️⃣','bốn'],[9,'five','5️⃣','năm'],[10,'mango','🥭','quả xoài'],[10,'monkey','🐒','con khỉ'],[10,'mother','👩','mẹ'],[10,'mouse','🐭','con chuột'],[11,'bus','🚌','xe buýt'],[11,'run','🏃','chạy'],[11,'sun','☀️','mặt trời'],[11,'truck','🚚','ô tô tải'],[12,'lake','🏞️','hồ nước'],[12,'leaf','🍃','lá cây'],[12,'lemon','🍋','quả chanh'],[13,'banana','🍌','quả chuối'],[13,'noodles','🍜','mì'],[13,'nut','🥜','hạt lạc'],[14,'teddy bear','🧸','con gấu bông'],[14,'tiger','🐯','con hổ'],[14,'turtle','🐢','con rùa'],[15,'face','🙂','mặt'],[15,'father','👨','bố'],[15,'foot','🦶','bàn chân'],[15,'football','⚽','bóng đá'],[16,'wash','🧼','lau, rửa'],[16,'water','💧','nước'],[16,'window','🪟','cửa sổ'],[16,'six','6️⃣','sáu'],[16,'seven','7️⃣','bảy'],[16,'eight','8️⃣','tám'],[16,'nine','9️⃣','chín'],[16,'ten','🔟','mười']];
+ [9,'clock','🕒','cái đồng hồ'],[9,'lock','🔒','ổ khoá'],[9,'pot','🍲','cái nồi'],[9,'one','1️⃣','một'],[9,'two','2️⃣','hai'],[9,'three','3️⃣','ba'],[9,'four','4️⃣','bốn'],[9,'five','5️⃣','năm'],[10,'mango','🥭','quả xoài'],[10,'monkey','🐒','con khỉ'],[10,'mother','👩','mẹ'],[10,'mouse','🐭','con chuột'],[11,'bus','🚌','xe buýt'],[11,'run','🏃','chạy'],[11,'sun','☀️','mặt trời'],[11,'truck','🚚','ô tô tải'],[12,'lake','🏞️','hồ nước'],[12,'leaf','🍃','lá cây'],[12,'lemon','🍋','quả chanh'],[13,'banana','🍌','quả chuối'],[13,'noodles','🍜','mì'],[13,'nut','🥜','hạt lạc'],[14,'teddy bear','🧸','con gấu bông'],[14,'tiger','🐯','con hổ'],[14,'turtle','🐢','con rùa'],[15,'face','🙂','mặt'],[15,'father','👨','bố'],[15,'foot','🦶','bàn chân'],[15,'football','⚽','bóng đá'],[16,'wash','🧼','lau, rửa'],[16,'water','💧','nước'],[16,'window','🖼️','cửa sổ'],[16,'six','6️⃣','sáu'],[16,'seven','7️⃣','bảy'],[16,'eight','8️⃣','tám'],[16,'nine','9️⃣','chín'],[16,'ten','🔟','mười']];
 const enPool=t=>EN.filter(w=>!t||(t===1?w[0]<=8:w[0]>8));
 let enTerm=null;const enLvl=()=>{const p=enPool(enTerm??term),t=D(),f=p.filter(w=>t<.34?w[1].length<=4&&!w[1].includes(' '):t<.67?w[1].length<=6:true);return f.length>=6?f:p};
 const en3=()=>{const p=enLvl(),w=pick(p),o=mix(enPool(enTerm??term).filter(x=>x!==w));if(D()>.67)o.sort((x,y)=>Math.abs(x[1].length-w[1].length)-Math.abs(y[1].length-w[1].length)||Math.random()-.5);return[w,o[0],o[1]]};
@@ -815,7 +840,7 @@ function qPExpr(){const add=Math.random()<.5,[x,y,th,e]=pick([['Mai','Hà','qu�
   const txt=add?x+' có '+a+' '+th+'. '+y+' có '+b+' '+th+'. Hỏi hai bạn có tất cả mấy '+th+'?':x+' có '+a+' '+th+'. '+x+' cho '+y+' '+b+' '+th+'. Hỏi '+x+' còn lại mấy '+th+'?';
   return Q('Chọn phép tính đúng',pic(e)+'<p class="story">'+txt+'</p>',f(a,add,b),[f(a,!add,b),f(a,add,b+1)],{hint:add?'Có tất cả, gộp lại: làm phép cộng':'Cho đi, còn lại: làm phép trừ'})}
 /* Tiếng Việt: bổ sung */
-VAN2.push(['chiếc ch','uông','uôn','','🔔'],['cánh b','uồm','uồn','','⛵'],['cái g','ương','ưng','','🪞']);
+VAN2.push(['chiếc ch','uông','uôn','','🔔'],['cánh b','uồm','uồn','','⛵'],['cái g','ương','ưng','','🔮']);
 SENT.push('Mặt trời tỏa sáng khắp mọi nơi.','Mẹ em có gương mặt trái xoan.','Chị Khánh đoạt giải Nhất.','Các chú lính cứu hỏa thật dũng cảm.','Con mèo trèo cây cau.','Mưa rơi lộp độp trên mái tôn.');
 PAIRS.push([['Mèo mướp','bắt chuột rất tài.'],['Cả lớp','hăng say học tập.'],['Xôi nếp','dẻo và thơm.'],['Bố của Quyên','là bộ đội.']],
  [['Con thuyền','căng buồm ra khơi.'],['Nghỉ hè, bé','về quê ngoại.'],['Mặt trời','tỏa sáng khắp mọi nơi.'],['Chị Khánh','đoạt giải Nhất.']]);
@@ -828,7 +853,7 @@ STORIES2.push(
  {t:'Giàn gấc nhà bà sai chi chít quả. Bà chăm sóc rất cẩn thận. Gấc chín có màu đỏ. Bà nấu xôi gấc cho cả nhà ăn.',q:[['Giàn gấc nhà bà thế nào?','sai chi chít quả','không có quả','bị đổ hết'],['Gấc chín có màu gì?','đỏ','xanh','tím'],['Bà nấu món gì?','xôi gấc','canh chua','cháo cá']]});
 const CK=[['','k','ính râm','🕶️'],['bánh ','c','uốn','🥞'],['','qu','ả mít','🍈'],['chả ','qu','ế','🍖'],['cánh ','c','ửa','🚪'],['quả ','c','am','🍊'],['cái ','qu','ạt','🌀'],['cái ','k','éo','✂️'],['','k','ể chuyện','📖'],['con ','k','iến','🐜'],['chiếc ','k','ính','👓']];
 function qCK(){const w=pickD(CK,x=>(x[0]+x[2]).length);return Q('Điền c, k hay qu?',pic(w[3])+'<div class="big">'+w[0]+'…'+w[2]+'</div>',w[1],['c','k','qu'].filter(x=>x!==w[1]),{say:w[0]+w[1]+w[2],hint:'k đứng trước i, e, ê. qu đi với a. c đứng trước các chữ còn lại'})}
-const RDG=[['sầu ','r','iêng','🍈'],['','gi','ấc ngủ','😴'],['cái ','r','ổ','🧺'],['đôi ','d','ép','🩴'],['quả ','d','ừa','🥥'],['con ','r','ùa','🐢'],['con ','r','ắn','🐍'],['','gi','ó mát','🍃'],['','d','ưa hấu','🍉'],['cá ','r','ô','🐟'],['rau ','d','ền','🥬']];
+const RDG=[['sầu ','r','iêng','🍈'],['','gi','ấc ngủ','😴'],['cái ','r','ổ','🧺'],['đôi ','d','ép','👡'],['quả ','d','ừa','🥥'],['con ','r','ùa','🐢'],['con ','r','ắn','🐍'],['','gi','ó mát','🍃'],['','d','ưa hấu','🍉'],['cá ','r','ô','🐟'],['rau ','d','ền','🥬']];
 function qRDG(){const w=pickD(RDG,x=>(x[0]+x[2]).length);return Q('Điền r, d hay gi?',pic(w[3])+'<div class="big">'+w[0]+'…'+w[2]+'</div>',w[1],['r','d','gi'].filter(x=>x!==w[1]),{say:w[0]+w[1]+w[2]})}
 const CLOZE=[['Mưa rơi ___ trên mái tôn.','lộp độp','xào xạc','róc rách'],['Con mèo ___ cây cau.','trèo','bơi','lái'],['Bà em đã nghỉ ___.','hưu','hươu','hiu'],['Bé ___ tay trước khi ăn.','rửa','dửa','giửa'],['Chú bộ đội canh ___ biển đảo.','giữ','dữ','rữ'],['Cả lớp hăng say ___.','học tập','đi ngủ','chơi trốn'],['Con thuyền căng ___ ra khơi.','buồm','buồn','buôm'],['Quả ___ treo trên cây.','chuông','chuôn','chuôm'],['Mẹ nấu xôi ___ rất thơm.','nếp','nép','nếc'],['Bố em là bộ ___.','đội','đọi','đôi'],['Em ngắm trăng ___ đêm Trung thu.','rằm','rằn','rầm'],['Chị Khánh ___ giải Nhất cuộc thi vẽ.','đoạt','đoặt','đoạc']];
 function qCloze(){const w=pickD(CLOZE,x=>x[0].length);return Q('Chọn từ điền vào chỗ trống',big(w[0].replace('___','…')),w[1],[w[2],w[3]],{say:w[0].replace('___',w[1]),hint:'Con đọc cả câu rồi chọn từ hợp nhất nhé'})}
@@ -849,11 +874,11 @@ function qPicExpr(){const add=Math.random()<.5,[e1,e2]=pick([['🍎','🍐'],['�
   const f=(p,o,q)=>p+(o?' + ':' − ')+q+' = '+(o?p+q:p-q),h=add?'<div style="font-size:34px;line-height:1.3">'+e1.repeat(a)+' + '+e2.repeat(b)+'</div>':'<div style="font-size:34px;line-height:1.3">'+e1.repeat(a-b)+'<span style="opacity:.35;filter:grayscale(1)">'+e1.repeat(b)+'</span></div><p class="story">Các hình mờ là hình đã bớt đi.</p>';
   return Q('Chọn phép tính đúng với hình',h,f(a,add,b),[f(a,!add,b),f(a,add,b+1)],{hint:add?'Gộp hai nhóm lại thì cộng':'Bớt đi thì trừ'})}
 const mk=(l,o)=>l.map(x=>[...x,o]);
-const SPG=[...mk([['','gh','ế đá','🪑'],['nhà ','g','a','🚉'],['','gh','i chữ','✍️'],['con ','g','à','🐔'],['','g','ạo','🍚'],['con ','g','ấu','🐻'],['','gh','é thăm','🏠'],['cái ','g','ối','🛏️'],['','g','ỗ','🪵'],['cái ','g','ương','🪞']],['g','gh']),
+const SPG=[...mk([['','gh','ế đá','🪑'],['nhà ','g','a','🚉'],['','gh','i chữ','✍️'],['con ','g','à','🐔'],['','g','ạo','🍚'],['con ','g','ấu','🐻'],['','gh','é thăm','🏠'],['cái ','g','ối','🛏️'],['','g','ỗ','🌲'],['cái ','g','ương','🔮']],['g','gh']),
  ...mk([['','ngh','e nhạc','🎧'],['','ngh','ỉ hè','🏖️'],['củ ','ngh','ệ','🟠'],['','ng','ủ','😴'],['','ng','ô','🌽'],['con ','ng','ựa','🐴'],['','ng','ón tay','☝️'],['','ngh','ĩ','🤔'],['','ng','à voi','🐘'],['','ngh','ệ sĩ','🎨']],['ng','ngh'])];
 const SPH=mk([['','th','ỏ','🐰'],['','kh','ỉ','🐒'],['','h','ổ','🐯'],['','th','ước kẻ','📏'],['','kh','ăn','🧣'],['','h','oa','🌸'],['','th','uyền','⛵'],['','kh','oai','🍠'],['cái ','th','ìa','🥄'],['','h','ồ nước','🏞️'],['con ','kh','ủng long','🦖']],['h','th','kh']);
 const SPL=mk([['','l','á','🍃'],['','l','úa','🌾'],['','l','ọ hoa','💐'],['con ','l','ợn','🐖'],['','n','ón','👒'],['','n','ồi','🍲'],['','n','ơ','🎀'],['','n','ến','🕯️'],['','n','ước','💧'],['','l','ửa','🔥'],['','n','ắng','☀️']],['l','n']);
-const SPV=mk([['con ','v','ịt','🦆'],['','v','ở','📒'],['con ','d','ê','🐐'],['đôi ','d','ép','🩴'],['','gi','ường','🛏️'],['','gi','ấy','📄'],['','gi','ó','💨'],['','v','áy','👗'],['','gi','ày','👟'],['con ','v','ẹt','🦜']],['v','d','gi']);
+const SPV=mk([['con ','v','ịt','🦆'],['','v','ở','📒'],['con ','d','ê','🐐'],['đôi ','d','ép','👡'],['','gi','ường','🛏️'],['','gi','ấy','📄'],['','gi','ó','💨'],['','v','áy','👗'],['','gi','ày','👟'],['con ','v','ẹt','🦜']],['v','d','gi']);
 const qSp=(list,title)=>()=>{const w=pickD(list,x=>(x[0]+x[2]).length),o=w[4];return Q(title(o),pic(w[3])+'<div class="big">'+w[0]+'…'+w[2]+'</div>',w[1],o.filter(x=>x!==w[1]),{say:w[0]+w[1]+w[2],hint:'Con đọc to cả từ rồi chọn nhé'})};
 const ttl=o=>'Điền '+o.join(', ')+'?';
 const qGNG=qSp(SPG,ttl),qHTK=qSp(SPH,ttl),qLN=qSp(SPL,ttl),qVDG=qSp(SPV,ttl);
@@ -915,9 +940,10 @@ function qEnLetter2(){const w=pick(EN.filter(x=>x[1].length>=3&&x[1].length<=7&&
 function qEnMeaning(){const p=enLvl().filter(w=>!/^[1-9]️⃣|🔟/.test(w[2])),w=pick(p.length>5?p:EN),o=mix(EN.filter(x=>x!==w&&x[3]!==w[3])).slice(0,2);
   return Q('Từ này nghĩa là gì?','<div class="big">'+w[1]+'</div>',w[3],o.map(x=>x[3]),{say:w[1],lang:'en'})}
 const PHON=[['B',['ball','bike','book']],['C',['cake','car','cat','cup']],['A',['apple','bag','can','hat']],['D',['dog','door','duck']],['I',['chicken','chips','fish','milk']],['E',['bell','pen','pencil','red']],['G',['garden','girl','goat']],['H',['hair','hand','horse']],['O',['clock','lock','pot']],['M',['mango','monkey','mother','mouse']],['U',['bus','run','sun','truck']],['L',['lake','leaf','lemon']],['N',['banana','noodles','nut']],['T',['teddy bear','tiger','turtle']],['F',['face','father','foot','football']],['W',['wash','water','window']]];
+const funLetter=U=>{const c=mix(FXC);return '<div class="fl"><i class="sp a">✨</i><i class="sp b">⭐</i><i class="sp c">💫</i><i class="sp d">🎈</i><span class="L" style="--c:'+c[0]+'">'+U+'</span></div>'};
 function qEnPhon(){const e=PHON[rnd(0,PHON.length-1)],L=e[0].toLowerCase(),w=pick(e[1]),bad=mix(EN.filter(x=>!x[1].includes(L)&&!/^[1-9]️⃣|🔟/.test(x[2]))).slice(0,2),f=x=>ENE(x)+' '+x;
-  return Q('Từ nào có chữ cái "'+e[0]+L+'"?','<div class="big">'+e[0]+L+'</div>',f(w),bad.map(x=>x[2]+' '+x[1]),{say:w,lang:'en',nosay:true,hint:'Tìm chữ '+L+' trong từ nhé'})}
-const NUME=['zero','one','two','three','four','five','six','seven','eight','nine','ten'],HOWM=[['clock','clocks','🕒'],['lock','locks','🔒'],['pot','pots','🍲'],['window','windows','🪟'],['football','footballs','⚽'],['apple','apples','🍎'],['book','books','📕']];
+  return Q('Từ nào có chữ cái "'+e[0]+'"?',funLetter(e[0]),f(w),bad.map(x=>x[2]+' '+x[1]),{say:w,lang:'en',nosay:true,hint:'Tìm chữ '+L+' trong từ nhé'})}
+const NUME=['zero','one','two','three','four','five','six','seven','eight','nine','ten'],HOWM=[['clock','clocks','🕒'],['lock','locks','🔒'],['pot','pots','🍲'],['window','windows','🖼️'],['football','footballs','⚽'],['apple','apples','🍎'],['book','books','📕']];
 function qEnHow(){const h=pick(HOWM),n=L3(rnd(1,3),rnd(2,5),rnd(4,8)),q='How many '+h[1]+'?',o=mix([1,2,3,4,5,6,7,8,9,10].filter(x=>x!==n)).slice(0,2);
   return Q('Đếm rồi chọn số',pic(h[2].repeat(n))+'<div class="big">'+q+'</div>',NUME[n],o.map(x=>NUME[x]),{say:q,lang:'en',hint:'Đếm từng hình nhé'})}
 const CMD=[['Touch your hair.','💇'],['Touch your hand.','✋'],['Touch your foot.','🦶'],['Point to your hair.','💇'],['Point to your hand.','✋'],['Point to your foot.','🦶'],['Point to your face.','🙂'],['Touch your face.','🙂'],['Look at the lake.','🏞️'],['Look at the leaf.','🍃'],['Look at the lemons.','🍋']];
@@ -1132,7 +1158,7 @@ const mark=(v,t)=>(v+TONES[t]).normalize('NFC');
 function toneGame(s,done){const [p,pre,v,t,post='']=items[round],word=pre+mark(v,t)+post;
   const others=mix(Object.keys(TONES).filter(x=>x!==t)).slice(0,3);
   blanks(s,done,{q:'Kéo chữ có dấu đúng vào ô',read:word,top:pic(p),cls:'word1',lines:[[...(pre?[pre]:[]),{a:mark(v,t)},...(post?[post]:[])]],pool:mix([mark(v,t),...others.map(x=>mark(v,x))]),hint:'Bấm 🔊 để nghe lại nhé',end:word})}
-const SEQ=[['⏰ Thức dậy','🪥 Đánh răng','🍜 Ăn sáng','🎒 Đi học'],['🌱 Gieo hạt','💧 Tưới nước','🌿 Cây ra lá','🌸 Cây nở hoa'],['🥚 Quả trứng','🐣 Gà con nở','🐥 Gà con chạy','🐔 Thành gà lớn'],['🌅 Buổi sáng','☀️ Buổi trưa','🌇 Buổi chiều','🌙 Buổi tối'],['🚰 Làm ướt tay','🧼 Xoa xà phòng','💦 Rửa lại','🧻 Lau khô'],['👶 Em bé','🧒 Bạn nhỏ','🧑 Người lớn','👵 Cụ già'],['☁️ Mây đen đến','🌧️ Trời mưa','🌤️ Mưa tạnh','🌈 Có cầu vồng'],['🌾 Gặt lúa','🍚 Xát ra gạo','🔥 Nấu cơm','🥣 Ăn cơm'],['👕 Giặt áo','☀️ Phơi áo','🧺 Cất áo khô'],['🧸 Lấy đồ chơi','😄 Chơi vui','📦 Cất đồ chơi']];
+const SEQ=[['⏰ Thức dậy','🦷 Đánh răng','🍜 Ăn sáng','🎒 Đi học'],['🌱 Gieo hạt','💧 Tưới nước','🌿 Cây ra lá','🌸 Cây nở hoa'],['🥚 Quả trứng','🐣 Gà con nở','🐥 Gà con chạy','🐔 Thành gà lớn'],['🌅 Buổi sáng','☀️ Buổi trưa','🌇 Buổi chiều','🌙 Buổi tối'],['🚰 Làm ướt tay','🧼 Xoa xà phòng','💦 Rửa lại','🧻 Lau khô'],['👶 Em bé','🧒 Bạn nhỏ','🧑 Người lớn','👵 Cụ già'],['☁️ Mây đen đến','🌧️ Trời mưa','🌤️ Mưa tạnh','🌈 Có cầu vồng'],['🌾 Gặt lúa','🍚 Xát ra gạo','🔥 Nấu cơm','🥣 Ăn cơm'],['👕 Giặt áo','☀️ Phơi áo','🧺 Cất áo khô'],['🧸 Lấy đồ chơi','😄 Chơi vui','📦 Cất đồ chơi']];
 function seqGame(s,done){const a=items[round];blanks(s,done,{q:'Việc nào trước, việc nào sau?',read:'Con kéo các thẻ theo đúng thứ tự, việc nào có trước thì xếp trước',cls:'list',lines:a.map((v,i)=>['<i>'+(i+1)+'</i>',{a:v}]),pool:shuffled(a),hint:'Con nghĩ xem việc nào có trước'})}
 const HUNTV={an:['bàn','lan','đan','sàn'],at:['hát','bát','mát','cát'],on:['con','non','son','nón'],'ôi':['đôi','tối','nồi','gối'],ao:['sao','áo','dao','cháo'],eo:['mèo','kéo','bèo','đeo'],ua:['cua','rùa','mua','búa'],'ơi':['bơi','trời','chơi','mới'],anh:['xanh','chanh','bánh','cành'],inh:['kính','xinh','bình','đỉnh']};
 function vanHunt(s,done){const v=items[round],yes=mix(HUNTV[v]).slice(0,3),no=mix(Object.keys(HUNTV).filter(k=>k!==v)).slice(0,5).map(k=>pick(HUNTV[k]));
@@ -1153,7 +1179,7 @@ const ENSENT=[['👦','Hi, I\'m Bill.'],['👋','Bye, Bill.'],['🚗','I have a 
 function enSentence(s,done){const [p,t]=items[round],w=t.split(' ');blanks(s,done,{q:'Kéo các từ thành câu đúng',read:t,lang:'en',top:pic(p),cls:'sent',lines:[w.map(a=>({a}))],pool:shuffled(w),hint:'Bấm 🔊 để nghe cả câu',end:t})}
 const ENVOW=[['🐱','c','a','t'],['🚗','c','a','r'],['👜','b','a','g'],['🎩','h','a','t'],['☕','c','u','p'],['🐶','d','o','g'],['🖊️','p','e','n'],['🚌','b','u','s'],['☀️','s','u','n'],['🥜','n','u','t'],['🥫','c','a','n'],['🍲','p','o','t']];
 function enVowel(s,done){const [p,a,v,b]=items[round];blanks(s,done,{q:'Kéo chữ còn thiếu vào từ',read:a+v+b,lang:'en',top:pic(p),cls:'word1',lines:[[a,{a:v},b]],pool:['a','e','i','o','u'],hint:'Bấm 🔊 để nghe lại nhé',end:a+v+b})}
-const ENHUNT={b:['🏀 ball','🚲 bike','📕 book','🚌 bus'],c:['🐱 cat','🚗 car','☕ cup','🍰 cake'],d:['🐶 dog','🦆 duck','🚪 door'],f:['🐟 fish','🙂 face','👨 father','🦶 foot'],g:['🏡 garden','👧 girl','🐐 goat'],h:['🎩 hat','✋ hand','💇 hair','🐴 horse'],m:['🐒 monkey','🐭 mouse','🥛 milk','🥭 mango'],s:['☀️ sun','6️⃣ six','7️⃣ seven'],t:['🐯 tiger','🐢 turtle','🧸 teddy bear','🚚 truck'],l:['🍃 leaf','🍋 lemon','🔒 lock','🏞️ lake'],w:['💧 water','🪟 window','🧼 wash'],n:['🍜 noodles','🥜 nut','9️⃣ nine'],p:['🖊️ pen','✏️ pencil','🍲 pot']};
+const ENHUNT={b:['🏀 ball','🚲 bike','📕 book','🚌 bus'],c:['🐱 cat','🚗 car','☕ cup','🍰 cake'],d:['🐶 dog','🦆 duck','🚪 door'],f:['🐟 fish','🙂 face','👨 father','🦶 foot'],g:['🏡 garden','👧 girl','🐐 goat'],h:['🎩 hat','✋ hand','💇 hair','🐴 horse'],m:['🐒 monkey','🐭 mouse','🥛 milk','🥭 mango'],s:['☀️ sun','6️⃣ six','7️⃣ seven'],t:['🐯 tiger','🐢 turtle','🧸 teddy bear','🚚 truck'],l:['🍃 leaf','🍋 lemon','🔒 lock','🏞️ lake'],w:['💧 water','🖼️ window','🧼 wash'],n:['🍜 noodles','🥜 nut','9️⃣ nine'],p:['🖊️ pen','✏️ pencil','🍲 pot']};
 function enHuntGame(s,done){const l=items[round],split=x=>{const i=x.indexOf(' ');return[x.slice(0,i),x.slice(i+1)]},yes=mix(ENHUNT[l]).slice(0,3),no=mix(Object.keys(ENHUNT).filter(k=>k!==l)).slice(0,3).map(k=>pick(ENHUNT[k]));
   hunt(s,done,{q:'Chạm vào các từ bắt đầu bằng chữ '+l,top:'🎯 '+l.toUpperCase()+' '+l,yes,no,lang:'en',label:x=>card(...split(x)),word:x=>split(x)[1],hint:'Con nhìn chữ cái đầu tiên của từ'})}
 
@@ -1167,7 +1193,7 @@ Object.assign(GAMES,{
  tmarket:NG('T',1,'🛒','Bé đi chợ','Đếm, bỏ vào giỏ',()=>mix([['🍎','quả táo'],['🍊','quả cam'],['🍌','quả chuối'],['🥕','củ cà rốt'],['🍅','quả cà chua'],['🍓','quả dâu'],['🥚','quả trứng'],['🍐','quả lê'],['🌽','bắp ngô'],['🍋','quả chanh']]),market),
  vlink:NG('V',1,'🔗','Nối hình với chữ','Đọc từ, nối tranh',()=>picPairs(VPIC),(s,d)=>linkGame(s,d,items[round],{q:'Nối mỗi hình với từ đúng',hint:'Con đánh vần từ đó nhé',say:p=>p[1],lang:'vi'}),2),
  vsort:NG('V',0,'🧺','Giỏ từ ngữ','Chủ đề, ch hay tr',wordSort,(s,d)=>sortGame(s,d,items[round]),2),
- vseq:NG('V',0,'🪜','Trước và sau','Kéo thả theo thứ tự',ten(SEQ),seqGame),
+ vseq:NG('V',0,'🏢','Trước và sau','Kéo thả theo thứ tự',ten(SEQ),seqGame),
  vtone:NG('V',1,'✨','Gắn dấu thanh','Kéo chữ có dấu',ten(TONEW),toneGame),
  vhunt:NG('V',1,'🎯','Thợ săn vần','Tìm hết tiếng cùng vần',ten(Object.keys(HUNTV)),vanHunt),
  enlink:NG('E',0,'🔗','Match and link','Nối hình với từ',()=>twoSets(enPool(term).map(w=>['<span class="emo">'+w[2]+'</span>',w[1],w[1]]).filter((x,i,a)=>a.findIndex(y=>y[0]===x[0]||y[1]===x[1])===i)),(s,d)=>linkGame(s,d,items[round],{q:'Nối hình với từ tiếng Anh',hint:'Con đọc lại từ nhé',say:p=>p[1],lang:'en'}),2),
@@ -1236,7 +1262,7 @@ function qKQueue(){const k=rnd(0,3),nm=pick(['Min','Nam','Lan','Hoa','Bảo']);
   if(k===1){const N=rnd(10,20),p=rnd(2,N-2),r=N-p+1;return Q('Một hàng có '+N+' bạn. Bạn '+nm+' đứng thứ '+p+' tính từ dưới lên. Bạn '+nm+' đứng thứ mấy tính từ trên xuống?',pic('🧍🧍🧍🧍'),r,KW(r,1,20),{hint:'Số bạn đứng phía dưới '+nm+' là '+(p-1)+'. Lấy '+N+' trừ '+(p-1)})}
   if(k===2){const a=rnd(2,6),p=rnd(2,6),r=a+p,nm=pick(['Nga','Lan','Hoa','Mai']);return Q('Có '+a+' người đứng trước cô '+nm+' khi xếp hàng lên xe buýt. Cô '+nm+' đứng thứ '+p+' tính từ cuối hàng lên. Hàng có tất cả mấy người?',pic('🚌'),r,KW(r,2,20),{hint:'Phía sau cô có '+(p-1)+' người. Cộng '+a+' + 1 + '+(p-1)})}
   const N=rnd(12,20),p=rnd(2,9),q=rnd(p+2,N-1),r=q-p-1;return Q('Dãy phố có '+N+' ngôi nhà. Nhà An ở vị trí thứ '+p+', nhà Nam ở vị trí thứ '+q+'. Giữa nhà An và nhà Nam có mấy ngôi nhà?',pic('🏠🏠🏠🏠'),r,KW(r,0,20),{hint:'Lấy '+q+' trừ '+p+' rồi trừ thêm 1'})}
-function qKStair(){const f=rnd(2,3),s=rnd(4,10),r=f*s;return Q('Nhà bạn Ka có '+f+' tầng lầu. Cầu thang lên mỗi tầng có '+s+' bậc. Nhà Ka có tất cả mấy bậc thang?',pic('🪜'.repeat(f)),r,KW(r,4,30),{hint:'Cộng '+s+' lại '+f+' lần'})}
+function qKStair(){const f=rnd(2,3),s=rnd(4,10),r=f*s;return Q('Nhà bạn Ka có '+f+' tầng lầu. Cầu thang lên mỗi tầng có '+s+' bậc. Nhà Ka có tất cả mấy bậc thang?',pic('🏢'.repeat(f)),r,KW(r,4,30),{hint:'Cộng '+s+' lại '+f+' lần'})}
 function qKGrow(){const k=rnd(0,2);
   if(k<2){const up=Math.random()<.6,st=rnd(1,2),a=up?rnd(1,4):rnd(7,9),seq=[a,a+(up?st:-st),a+2*(up?st:-st)],r=a+3*(up?st:-st),e=pick(['🔵','🍎','⭐','🐟']);if(r<0||r>12)return qKGrow();
     return Q('Các nhóm hình '+(up?'tăng dần':'giảm dần')+' theo quy luật. Nhóm tiếp theo có mấy hình?',pic(seq.map(n=>'<span style="display:inline-block;margin:4px 8px;padding:6px 10px;border:2px dashed #aab7d6;border-radius:12px;font-size:20px">'+Array(n).fill(e).join('')+'</span>').join('→')+' → ❓'),r,KW(r,0,12),{hint:'Mỗi nhóm '+(up?'nhiều hơn':'ít hơn')+' nhóm trước '+st+' hình'})}
@@ -1282,7 +1308,7 @@ Object.assign(GAMES,{
  klich:K('📅','Lịch và thứ trong tuần','Hôm qua, ngày mai, hôm kia',qKLich),
  ktree:K('🌳','Trồng cây cách đều','Đếm khoảng cách',qKTree),
  kqueue:K('🚌','Xếp hàng lên xe','Đứng thứ mấy? Có bao nhiêu bạn?',qKQueue),
- kstair:K('🪜','Đếm bậc thang','Cộng các tầng lại',qKStair),
+ kstair:K('🏢','Đếm bậc thang','Cộng các tầng lại',qKStair),
  kgrow:K('🌱','Dãy hình lớn dần','Quy luật tăng giảm',qKGrow),
  kcolor:K('🎨','Quy luật màu sắc','Hình nào đứng tiếp?',qKColor),
  kage:K('🎂','Tuổi anh và em','Hơn nhau mấy tuổi?',qKAge),
@@ -1293,7 +1319,7 @@ Object.assign(GAMES,{
 });
 Object.values(GAMES).forEach(g=>{if(g.t==null)g.t=1});
 const IDS=Object.keys(GAMES),MAX=IDS.length*3,GOAL=45;
-const THEME={balloon:['#8fd3ff','☁️🎈☀️🌳'],train:['#b7e28a','⛰️☁️🌳🌻'],croc:['#7fd6c2','🌴🦋🪷🐸'],frog:['#7fd6c2','🪷🦋🐟🪷'],rocket:['#34457f','⭐🪐🌙✨'],fish:['#6cc4e8','🫧🐠🌿🐚'],clock:['#ffc48f','⏰☀️🧸🎒'],story:['#c9b3f5','📚✨🧸🖍️'],story2:['#c9b3f5','📚🌙🦉✨'],bee:['#ffe27a','🌻🐝🌷🌼']};
+const THEME={balloon:['#8fd3ff','☁️🎈☀️🌳'],train:['#b7e28a','⛰️☁️🌳🌻'],croc:['#7fd6c2','🌴🦋🌸🐸'],frog:['#7fd6c2','🌸🦋🐟🌸'],rocket:['#34457f','⭐🪐🌙✨'],fish:['#6cc4e8','💧🐠🌿🐚'],clock:['#ffc48f','⏰☀️🧸🎒'],story:['#c9b3f5','📚✨🧸🖍️'],story2:['#c9b3f5','📚🌙🦉✨'],bee:['#ffe27a','🌻🐝🌷🌼']};
 const LOOK={K:['#ffd8a8','🧩⭐🔢💡'],R:['#ff9f8f','⭐🕊️🌸🌾'],T:['#9ed8ff','☁️⭐🌳🌼'],V:['#ffc1a6','🌸🦋📖🌷'],E:['#b6e6a8','🎈🌈🔤⭐']};
 
 /* ===== điều hướng ===== */
@@ -1386,13 +1412,13 @@ document.addEventListener('visibilitychange',()=>document.hidden?stopMusic():ac&
 /* từ ví dụ: vần hoặc âm = từ:hình; từ:hình; ... */
 const VW={}, LW={};
 const take=(o,t)=>t.trim().split('\n').forEach(line=>{const [k,v]=line.split('=');o[k]=v.split(';').map(x=>x.split(':'))});
-take(VW,`ia=lá tía tô:🌿;cái thìa:🥄;đĩa:🍽️;bia đá:🪨;chia kẹo:🍬;tia nắng:🌞
+take(VW,`ia=lá tía tô:🌿;cái thìa:🥄;đĩa:🍽️;bia đá:⛰️;chia kẹo:🍬;tia nắng:🌞
 ua=con cua:🦀;con rùa:🐢;cà chua:🍅;mua quà:🎁;múa lân:🦁;mùa hè:☀️
 ưa=quả dưa:🍉;quả dứa:🍍;cái cửa:🚪;con ngựa:🐴;cây dừa:🥥;mưa rào:🌧️
 oi=con voi:🐘;cái còi:📣;ngà voi:🦷;chim bói cá:🐦;chó sói:🐺;mái ngói:🏠
-ôi=cái nồi:🍲;cái chổi:🧹;quả ổi:🍐;cái gối:🛏️;xôi gấc:🍚;con rối:🪆
+ôi=cái nồi:🍲;cái chổi:🧹;quả ổi:🍐;cái gối:🛏️;xôi gấc:🍚;con rối:🎎
 ơi=đồ chơi:🧸;bơi lội:🏊;con dơi:🦇;phơi áo:👕;bầu trời:🌤️;mời bạn:🤝
-ui=cái túi:👜;ngọn núi:⛰️;bó củi:🪵;vui chơi:🎠;mùi thơm:👃;múi cam:🍊
+ui=cái túi:👜;ngọn núi:⛰️;bó củi:🌲;vui chơi:🎠;mùi thơm:👃;múi cam:🍊
 ưi=gửi thư:✉️;khung cửi:🧵;ngửi hoa:🌸;gửi quà:🎁;gửi tiền:💰;gửi lời chào:👋
 ao=ngôi sao:⭐;cái áo:👕;con dao:🔪;quả táo:🍎;cái bao:🛍️;con cáo:🦊
 eo=con mèo:🐱;cái kéo:✂️;con heo:🐷;cái kẹo:🍬;leo cây:🧗;cái neo:⚓
@@ -1404,70 +1430,70 @@ iu=cái rìu:🪓;địu con:👩‍👦;líu lo:🐦;nhỏ xíu:🐜;chịu kh�
 an=cái bàn:🪑;cây đàn:🎸;bàn tay:✋;hoa lan:🌸;cái màn:🛏️;bạn bè:🧑‍🤝‍🧑
 ăn=cái khăn:🧣;con trăn:🐍;bé ăn cơm:🍚;cái chăn:🛏️;ngăn kéo:🗄️;nhăn mặt:😣
 ân=cái cân:⚖️;bàn chân:🦶;sân bóng:⚽;cái cần câu:🎣;quả mận:🍑;cái nhẫn:💍
-on=con non:🐣;hòn đá:🪨;lon nước:🥫;nón lá:👒;hình tròn:⚪;hòn bi:🔵
+on=con non:🐣;hòn đá:⛰️;lon nước:🥫;nón lá:👒;hình tròn:⚪;hòn bi:🔵
 ôn=số bốn:4️⃣;con chồn:🦨;thôn xóm:🏘️;ôn bài:📖;cái bồn:🛁;mái tôn:🏚️
 ơn=sơn ca:🐦;cơn mưa:🌧️;lợn con:🐷;cảm ơn:🙏;cơn gió:🌬️;sơn nhà:🎨
-en=cái đèn:💡;cái kèn:🎺;hoa sen:🪷;con kiến đen:🐜;cuộn len:🧶;lời khen:👍
+en=cái đèn:💡;cái kèn:🎺;hoa sen:🌸;con kiến đen:🐜;cuộn len:🧶;lời khen:👍
 ên=con nhện:🕷️;bến xe:🚏;cái tên:🏷️;mũi tên:🏹;bên phải:➡️;bên trái:⬅️
 in=đèn pin:🔦;số chín:9️⃣;bản tin:📰;nín khóc:🤫;xin chào:👋;xin lỗi:🙏
-un=con giun:🪱;mưa phùn:🌧️;vun đất:🌱;run rẩy:🥶;bún chả:🍜;dây chun:🪢
+un=con giun:🐛;mưa phùn:🌧️;vun đất:🌱;run rẩy:🥶;bún chả:🍜;dây chun:🧵
 am=quả cam:🍊;số tám:8️⃣;khám bệnh:🩺;làm bài:📝;ham học:📖;chạm tay:🤝
-ăm=con tằm:🐛;cái tăm:🥢;số năm:5️⃣;chăm sóc:🪴;nằm ngủ:😴;ngắm sao:🌟
-âm=cái ấm:🫖;mầm cây:🌱;củ sâm:🥕;nấm rơm:🍄;âm nhạc:🎵;dấu chấm:⚫
+ăm=con tằm:🐛;cái tăm:🥢;số năm:5️⃣;chăm sóc:🌱;nằm ngủ:😴;ngắm sao:🌟
+âm=cái ấm:☕;mầm cây:🌱;củ sâm:🥕;nấm rơm:🍄;âm nhạc:🎵;dấu chấm:⚫
 om=con đom đóm:✨;lom khom:🧓;xóm làng:🏘️;khóm hoa:💐;hòm thư:📮;chòm sao:✨
 ôm=con tôm:🦐;hôm nay:📅;ôm gấu:🧸;chó đốm:🐕;ôm mẹ:🤗;nồi nhôm:🍲
 ơm=bát cơm:🍚;bờm ngựa:🐴;đống rơm:🌾;hương thơm:🌸;bơm bóng:🎈;hoa thơm:💐
-em=que kem:🍦;em bé:👶;xem phim:🎬;ném bóng:🤾;con tem:✉️;cái rèm:🪟
+em=que kem:🍦;em bé:👶;xem phim:🎬;ném bóng:🤾;con tem:✉️;cái rèm:🖼️
 êm=ban đêm:🌙;nệm êm:🛏️;nếm canh:🍲;đếm số:🔢;cái đệm:🛏️;bông mềm:☁️
-im=con chim:🐦;quả tim:❤️;kim khâu:🪡;tủm tỉm:😊;im lặng:🤫;tìm đồ:🔍
+im=con chim:🐦;quả tim:❤️;kim khâu:🧵;tủm tỉm:😊;im lặng:🤫;tìm đồ:🔍
 um=chùm nho:🍇;cái chum:🏺;tôm hùm:🦞;um tùm:🌳;sum họp:👨‍👩‍👧‍👦;bị cúm:🤧
 at=cái bát:🥣;bé hát:🎤;bãi cát:🏖️;hạt lạc:🥜;nhà hát:🎭;gió mát:🍃
 ăt=đôi mắt:👀;mặt trời:☀️;cái thắt lưng:👖;cắt giấy:✂️;cắt tóc:💇;chuột nhắt:🐭
 ât=mặt đất:🌍;cái bật lửa:🔥;đất sét:🟫;phất cờ:🚩;bật đèn:💡;mật ong:🍯
-ot=quả ngọt:🍬;chim hót:🐦;rót nước:🫗;giọt sương:💧;cái sọt:🧺;bọt xà phòng:🫧
+ot=quả ngọt:🍬;chim hót:🐦;rót nước:🥛;giọt sương:💧;cái sọt:🧺;bọt xà phòng:💧
 ôt=cái cột:🏛️;cà rốt:🥕;cột cờ:🚩;bột mì:🌾;một quả:1️⃣;đốt nến:🕯️
-ơt=quả ớt:🌶️;cái vợt:🏸;hớt tóc:💇;thớt gỗ:🪵;rớt xuống:⬇️;dầu nhớt:🛢️
+ơt=quả ớt:🌶️;cái vợt:🏸;hớt tóc:💇;thớt gỗ:🌲;rớt xuống:⬇️;dầu nhớt:🛢️
 et=sấm sét:⚡;đất sét:🟫;bánh tét:🍙;vẹt xanh:🦜;thước mét:📏;mùi khét:🔥
 êt=ngày Tết:🧧;dệt vải:🧵;con rết:🐛;kết bạn:🤝;mệt mỏi:😮‍💨;hết giờ:⏰
 it=quả mít:🍈;con vịt:🦆;thịt gà:🍗;ít ỏi:🤏;bít tất:🧦;xoay tít:🌀
 ut=cái bút:🖊️;chim cút:🐦;hút sữa:🥤;sút bóng:⚽;nút áo:🔘;rút thăm:🎟️
-ưt=mứt Tết:🍬;vứt rác:🗑️;nứt nẻ:🧱;đứt dây:🪢;gạo lứt:🌾;bứt cỏ:🌱
+ưt=mứt Tết:🍬;vứt rác:🗑️;nứt nẻ:🧱;đứt dây:🧵;gạo lứt:🌾;bứt cỏ:🌱
 ap=xe đạp:🚲;ngọn tháp:🗼;ấm áp:🧣;múa sạp:💃;cáp treo:🚡;tạp chí:📖
-ăp=cặp sách:🎒;bắp ngô:🌽;cái cặp tóc:🎀;chắp tay:🙏;cái nắp:🫙;đắp chăn:🛌
+ăp=cặp sách:🎒;bắp ngô:🌽;cái cặp tóc:🎀;chắp tay:🙏;cái nắp:🥫;đắp chăn:🛌
 âp=cá mập:🦈;tập vở:📒;đập nước:🌊;gấp thuyền:⛵;lấp lánh:✨;tập bơi:🏊
 op=họp lớp:👩‍🏫;cọp con:🐯;chóp núi:🏔️;lóp ngóp:🏊;cái bóp:👛;bóp còi:📣
-ôp=hộp quà:🎁;lốp xe:🛞;tốp ca:🎶;xốp mềm:🧽;cốp xe:🚗;ốp lát:🧱
+ôp=hộp quà:🎁;lốp xe:⚙️;tốp ca:🎶;xốp mềm:🧽;cốp xe:🚗;ốp lát:🧱
 ơp=tia chớp:⚡;lớp học:🏫;đớp mồi:🐟;lợp nhà:🏠;hợp tác:🤝;hớp nước:💧
-ep=đôi dép:🩴;cá chép:🐟;đẹp quá:🌷;khép cửa:🚪;cái kẹp:📎;chép bài:✍️
+ep=đôi dép:👡;cá chép:🐟;đẹp quá:🌷;khép cửa:🚪;cái kẹp:📎;chép bài:✍️
 êp=cái bếp:🍳;xếp hình:🧩;gạo nếp:🌾;rệp cây:🐞;xếp hàng:🧍;bánh nếp:🍡
 ip=nhịp cầu:🌉;bìm bịp:🐦;kịp giờ:⏰;nhíp nhỏ:🥢;dịp Tết:🧧;nhịp tim:❤️
-up=búp sen:🪷;búp bê:🪆;giúp mẹ:🧹;chụp ảnh:📷;túp lều:⛺;cúp vàng:🏆
-ang=cây bàng:🌳;cái thang:🪜;cái làng:🏘️;vầng trăng vàng:🌕;cái bảng:📋;tháng năm:📅
+up=búp sen:🌸;búp bê:🎎;giúp mẹ:🧹;chụp ảnh:📷;túp lều:⛺;cúp vàng:🏆
+ang=cây bàng:🌳;cái thang:🏢;cái làng:🏘️;vầng trăng vàng:🌕;cái bảng:📋;tháng năm:📅
 ăng=măng tre:🎍;mặt trăng:🌙;hàm răng:🦷;bằng khen:📜;nắng vàng:☀️;lăng Bác:🏛️
 âng=nhà tầng:🏢;vầng trán:🙂;nâng bóng:🏐;vâng lời:🙆;dâng hoa:💐;nâng niu:🤲
-ong=con ong:🐝;quả bóng:🎈;cái võng:🌴;chong chóng:🎡;sóng biển:🌊;bong bóng:🫧
+ong=con ong:🐝;quả bóng:🎈;cái võng:🌴;chong chóng:🎡;sóng biển:🌊;bong bóng:💧
 ông=dòng sông:🏞️;bông hồng:🌹;con công:🦚;cái trống:🥁;mùa đông:❄️;cánh đồng:🌾
-ung=quả sung:🟢;bông súng:🪷;cái thúng:🧺;rung chuông:🔔;cái cung:🏹;dũng cảm:🦸
+ung=quả sung:🟢;bông súng:🌸;cái thúng:🧺;rung chuông:🔔;cái cung:🏹;dũng cảm:🦸
 ưng=khu rừng:🌲;bánh chưng:🟩;quả trứng:🥚;cái lưng:🧍;vui mừng:🥳;bé đứng:🧍
 ac=bác sĩ:👨‍⚕️;con hạc:🦩;bản nhạc:🎼;con lạc đà:🐫;thùng rác:🗑️;tiền bạc:💰
 ăc=mắc áo:🧥;con tắc kè:🦎;màu sắc:🎨;lắc vòng:⭕;chắc chắn:✅;nhắc bài:📢
-âc=quả gấc:🔴;bậc thang:🪜;giấc ngủ:😴;bấc đèn:🕯️;nhấc ghế:🪑;giấc mơ:💭
+âc=quả gấc:🔴;bậc thang:🏢;giấc ngủ:😴;bấc đèn:🕯️;nhấc ghế:🪑;giấc mơ:💭
 oc=con sóc:🐿️;con cóc:🐸;mái tóc:💇;học bài:📖;hạt thóc:🌾;bóc vỏ:🍊
-ôc=con ốc:🐌;cái cốc:🥤;gốc cây:🌳;thợ mộc:🪚;lốc xoáy:🌪️;tốc độ:⚡
+ôc=con ốc:🐌;cái cốc:🥤;gốc cây:🌳;thợ mộc:🔨;lốc xoáy:🌪️;tốc độ:⚡
 uc=hoa cúc:🌼;máy xúc:🚜;khúc mía:🎋;chúc mừng:🎉;múc canh:🥣;cây trúc:🎍
 ưc=lọ mực:🖋️;con mực:🦑;tức giận:😠;thức dậy:⏰;bức tranh:🖼️;trực nhật:🧹
 ec=eng éc:🐷;méc cô:🙋;béc giê:🐕;xe téc:🚛;heo kêu éc éc:🐷;cái séc:🧾
 eng=xà beng:🛠️;cái xẻng:⛏️;leng keng:🔔;cái kẻng:🔔;phèng la:🥁;keng keng:🔔
 anh=quả chanh:🍋;bức tranh:🖼️;bánh mì:🥖;cành cây:🌿;màu xanh:🟩;chạy nhanh:🏃
-ênh=dòng kênh:🏞️;chênh vênh:🪨;lênh đênh:⛵;bệnh viện:🏥;bập bênh:🎠;mênh mông:🌊
+ênh=dòng kênh:🏞️;chênh vênh:⛰️;lênh đênh:⛵;bệnh viện:🏥;bập bênh:🎠;mênh mông:🌊
 inh=cái kính:👓;máy tính:💻;bình hoa:🏺;đình làng:🛕;học sinh:🧒;xinh đẹp:💃
 ach=quyển sách:📕;viên gạch:🧱;sạch sẽ:🧼;con rạch:🏞️;cái tách:☕;bạch tuộc:🐙
 êch=con ếch:🐸;mũi hếch:👃;lệch bên:↘️;trắng bệch:😨;ếch xanh:🐸;mắt xếch:👀
-ich=tờ lịch:📅;lợi ích:👍;chim chích:🐦;xích đu:🛝;bé thích:❤️;tích tắc:⏰
+ich=tờ lịch:📅;lợi ích:👍;chim chích:🐦;xích đu:🎠;bé thích:❤️;tích tắc:⏰
 iêc=xem xiếc:🎪;cá diếc:🐟;chiếc lá:🍃;làm việc:💼;tiệc sinh nhật:🎂;chiếc áo:👕
-iên=đèn điện:💡;bờ biển:🏖️;con kiến:🐜;viên phấn:🖍️;tiền xu:🪙;thiên nga:🦢
+iên=đèn điện:💡;bờ biển:🏖️;con kiến:🐜;viên phấn:🖍️;tiền xu:💰;thiên nga:🦢
 iêp=tấm thiếp:💌;diếp cá:🌿;nghề nghiệp:👷;liên tiếp:🔁;thiệp mời:💌;tiếp sức:🤝
-iêng=cái chiêng:🥁;cái giếng:🕳️;củ riềng:🫚;bay liệng:🕊️;tiếng chim:🐦;miếng bánh:🍰
+iêng=cái chiêng:🥁;cái giếng:🕳️;củ riềng:🥕;bay liệng:🕊️;tiếng chim:🐦;miếng bánh:🍰
 iêm=que diêm:🔥;lưỡi liềm:🌙;tiêm phòng:💉;quả hồng xiêm:🟤;điểm mười:🔟;kiểm tra:📝
 yên=yên ngựa:🐎;chim yến:🐦;yên tĩnh:🤫;yên xe:🚲;bình yên:🕊️;yên lặng:🤫
 iêt=chữ viết:✍️;nhiệt kế:🌡️;thời tiết:⛅;Việt Nam:🇻🇳;biết đọc:📖;tiết học:🏫
@@ -1475,22 +1501,22 @@ iêu=cái diều:🪁;vải thiều:🔴;buổi chiều:🌇;bao nhiêu:❓;hạ
 yêu=yêu quý:❤️;yếu đuối:🤒;yêu cầu:🙏;đáng yêu:🥰;yêu mẹ:🥰;yêu bé:🧒
 uôi=quả chuối:🍌;con muỗi:🦟;dòng suối:🏞️;đuôi cá:🐟;buổi sáng:🌅;cuối tuần:📅
 uôm=cánh buồm:⛵;nhuộm vải:🎨;ao chuôm:💧;quả muỗm:🥭;thuyền buồm:⛵;nhuộm tóc:💇
-uôc=ngọn đuốc:🔥;cái cuốc:⛏️;đôi guốc:👡;viên thuốc:💊;uống thuốc:💊;buộc dây:🪢
-uôt=con chuột:🐭;máy tuốt lúa:🌾;vuốt mèo:🐾;trượt tuột:🛝;nuốt cơm:🍚;chuột túi:🦘
-uôn=chuồn chuồn:🪰;cuộn len:🧶;buồn bã:😢;khuôn bánh:🍮;cuốn sách:📖;luôn vui:😊
+uôc=ngọn đuốc:🔥;cái cuốc:⛏️;đôi guốc:👡;viên thuốc:💊;uống thuốc:💊;buộc dây:🧵
+uôt=con chuột:🐭;máy tuốt lúa:🌾;vuốt mèo:🐾;trượt tuột:🎠;nuốt cơm:🍚;chuột túi:🦘
+uôn=chuồn chuồn:🦟;cuộn len:🧶;buồn bã:😢;khuôn bánh:🍮;cuốn sách:📖;luôn vui:😊
 uông=cái chuông:🔔;ruộng lúa:🌾;rau muống:🥬;hình vuông:🟥;uống sữa:🥛;đi xuống:⬇️
 ươi=quả bưởi:🍈;nụ cười:😄;cái lưỡi:👅;số mười:🔟;tưới cây:🌱;người bạn:🧑‍🤝‍🧑
 ươu=con hươu:🦌;ốc bươu:🐌;chim khướu:🐦;hươu cao cổ:🦒;bướu lạc đà:🐫;hươu sao:🦌
-ươc=thước kẻ:📏;đôi lược:🪮;nước uống:💧;bước đi:👣;ước mơ:💭;được khen:👍
-ươt=lướt ván:🏄;cầu trượt:🛝;ướt sũng:💦;mượt mà:💇;lượt chơi:🎲;vượt rào:🏇
+ươc=thước kẻ:📏;đôi lược:💇;nước uống:💧;bước đi:👣;ước mơ:💭;được khen:👍
+ươt=lướt ván:🏄;cầu trượt:🎠;ướt sũng:💦;mượt mà:💇;lượt chơi:🎲;vượt rào:🏇
 ươm=con bướm:🦋;vườn ươm:🌱;thanh gươm:🗡️;vàng ươm:🌽;bướm vàng:🦋;gươm báu:🗡️
 ươp=quả mướp:🥒;cướp cờ:🚩;ướp cá:🐟;nườm nượp:🚶;mướp hương:🥒;ướp thịt:🥩
 ươn=con lươn:🐍;khu vườn:🏡;vươn vai:🙆;con vượn:🐒;mượn sách:📚;vườn hoa:🌷
-ương=cái giường:🛏️;con đường:🛣️;giọt sương:💧;cái gương:🪞;ngôi trường:🏫;vương miện:👑
+ương=cái giường:🛏️;con đường:🛣️;giọt sương:💧;cái gương:🔮;ngôi trường:🏫;vương miện:👑
 oa=bông hoa:🌸;cái loa:📢;toa tàu:🚃;khoá cửa:🔒;tòa nhà:🏢;hòa bình:🕊️
 oe=chích choè:🐦;mạnh khoẻ:💪;khoe áo:👕;xoè ô:☂️;khoe tranh:🖼️;toe toét:😁
 oan=bé ngoan:😇;đoàn tàu:🚂;máy khoan:🛠️;liên hoan:🎉;học toán:➕;hoàn thành:✅
-oăn=tóc xoăn:👩‍🦱;dây xoắn:🌀;băn khoăn:🤔;xoắn thừng:🪢;xoắn ốc:🐚;loăn xoăn:🌀
+oăn=tóc xoăn:👩‍🦱;dây xoắn:🌀;băn khoăn:🤔;xoắn thừng:🧵;xoắn ốc:🐚;loăn xoăn:🌀
 oat=hoạt hình:📺;đoạt giải:🏆;thoát hiểm:🚪;hoạt động:🤸;toát mồ hôi:💦;đoạt cúp:🏆
 oăt=chỗ ngoặt:↪️;nhọn hoắt:📌;loắt choắt:🧒;thoăn thoắt:🏃;ngoắt đuôi:🐕;thoắt cái:⚡
 oai=củ khoai:🍠;quả xoài:🥭;điện thoại:📱;bà ngoại:👵;ngoài trời:🌳;loài vật:🐾
@@ -1503,7 +1529,7 @@ oach=kế hoạch:📝;thu hoạch:🌾;ngã oạch:🤸;loạch xoạch:📄;lo
 uê=hoa huệ:💮;cây vạn tuế:🌴;thuê nhà:🏠;quê hương:🏡;chợ quê:🏘️;xuề xòa:🤗
 uy=tàu thuỷ:🚢;huy hiệu:🎖️;luỹ tre:🎋;khuy áo:🔘;suy nghĩ:💭;xe buýt:🚌
 uơ=huơ vòi:🐘;thuở bé:👶;huơ tay:👋;huơ cờ:🚩;huơ khăn:🧣;thuở xưa:📜
-uân=mùa xuân:🌸;tuần lễ:📅;huân chương:🏅;khuân đồ:📦;quân đội:🪖;chuẩn bị:📦
+uân=mùa xuân:🌸;tuần lễ:📅;huân chương:🏅;khuân đồ:📦;quân đội:⛑️;chuẩn bị:📦
 uât=võ thuật:🥋;mĩ thuật:🎨;kĩ thuật:⚙️;luật giao thông:🚦;xuất phát:🏁;năm Tuất:🐕
 uyên=con thuyền:⛵;chim khuyên:🐦;bóng chuyền:🏐;kể chuyện:📖;quyển vở:📒;chuyển nhà:📦
 uyêt=trăng khuyết:🌙;tuyết rơi:❄️;duyệt binh:🎖️;quyết tâm:💪;người tuyết:⛄;tuyệt vời:🌟
@@ -1511,48 +1537,48 @@ uynh=phụ huynh:👨‍👩‍👧;khuỳnh tay:💪;huỳnh quang:💡;đèn h
 uych=huỳnh huỵch:🏃;ngã huỵch:🤸;huých tay:💪;uỳnh uỵch:💥;huých vai:🤜;ngã uỵch:🤕`);
 take(LW,`a=ba:👨;lá:🍃;cá:🐟;gà:🐔;cà rốt:🥕;ca nô:🚤
 ă=khăn:🧣;trăng:🌙;mắt:👀;măng:🎍;răng:🦷;nắng:☀️
-â=cân:⚖️;sân:⚽;ấm:🫖;nấm:🍄;mận:🍑;chân:🦶
+â=cân:⚖️;sân:⚽;ấm:☕;nấm:🍄;mận:🍑;chân:🦶
 b=bóng:⚽;bò:🐄;bé:👶;bàn:🪑;bướm:🦋;bơ:🥑
 c=cá:🐟;cò:🦩;cua:🦀;cờ:🚩;cam:🍊;cây:🌳
-d=dê:🐐;dưa:🍉;dừa:🥥;dép:🩴;dao:🔪;dâu:🍓
-đ=đèn:💡;đá:🪨;đàn:🎸;đu đủ:🥭;đồng hồ:⏰;đũa:🥢
-e=xe:🚗;me:🟤;kem:🍦;sen:🪷;ve sầu:🦗;đèn:💡
+d=dê:🐐;dưa:🍉;dừa:🥥;dép:👡;dao:🔪;dâu:🍓
+đ=đèn:💡;đá:⛰️;đàn:🎸;đu đủ:🥭;đồng hồ:⏰;đũa:🥢
+e=xe:🚗;me:🟤;kem:🍦;sen:🌸;ve sầu:🦗;đèn:💡
 ê=ghế:🪑;bê:🐄;dê:🐐;lê:🍐;nến:🕯️;bếp:🍳
-g=gà:🐔;gấu:🐻;gối:🛏️;gỗ:🪵;gạo:🌾;gương:🪞
+g=gà:🐔;gấu:🐻;gối:🛏️;gỗ:🌲;gạo:🌾;gương:🔮
 h=hoa:🌸;hổ:🐯;hươu:🦌;hộp:📦;hạt dẻ:🌰;hồ nước:🏞️
 i=bi:🔵;bí:🎃;ti vi:📺;chim:🐦;mít:🍈;đĩa:🍽️
-k=kẹo:🍬;kéo:✂️;kiến:🐜;kem:🍦;kim:🪡;kính:👓
+k=kẹo:🍬;kéo:✂️;kiến:🐜;kem:🍦;kim:🧵;kính:👓
 l=lá:🍃;lê:🍐;lợn:🐷;lửa:🔥;lạc:🥜;lọ hoa:💐
 m=mèo:🐱;mẹ:👩;mũ:🧢;mưa:🌧️;mây:☁️;mắt:👁️
 n=nơ:🎀;na:🍈;nón:👒;nai:🦌;nấm:🍄;nồi:🍲
 o=ong:🐝;bò:🐄;cỏ:🌿;chó:🐶;voi:🐘;cò:🦢
 ô=ô tô:🚙;tô:🥣;hổ:🐯;cô giáo:👩‍🏫;tôm:🦐;bồ câu:🕊️
 ơ=cờ:🚩;nơ:🎀;bơ:🥑;lợn:🐷;mơ:🍑;hơi:💨
-p=đèn pin:🔦;pi a nô:🎹;pa nô:🪧;sa pa:🏔️;pin:🔋;pa tê:🥪
-q=quê:🏡;quạt:🪭;quà:🎁;quả:🍎;quần:👖;quýt:🍊
+p=đèn pin:🔦;pi a nô:🎹;pa nô:📋;sa pa:🏔️;pin:🔋;pa tê:🥪
+q=quê:🏡;quạt:🌬️;quà:🎁;quả:🍎;quần:👖;quýt:🍊
 r=rùa:🐢;rổ:🧺;rắn:🐍;rau:🥬;rồng:🐉;ruộng:🌾
 s=sao:⭐;sóc:🐿️;sên:🐌;sữa:🥛;sách:📚;sói:🐺
 t=táo:🍎;tôm:🦐;tai:👂;tàu:🚂;tay:✋;tem:✉️
 u=tủ:🗄️;mũ:🧢;cú:🦉;đu đủ:🥭;bút:🖊️;cúc:🔘
 ư=sư tử:🦁;thư:✉️;dứa:🍍;mứt:🍬;cừu:🐑;dưa:🍉
 v=voi:🐘;vịt:🦆;vở:📒;váy:👗;vàng:🥇;vải:🧵
-x=xe:🚗;xô:🪣;xoài:🥭;xương:🦴;xà phòng:🧼;xích đu:🎠
+x=xe:🚗;xô:🛢️;xoài:🥭;xương:🦴;xà phòng:🧼;xích đu:🎠
 y=y tá:👩‍⚕️;y sĩ:👨‍⚕️;ý kiến:💡;yêu:❤️;yến:🐦;cái yếm:👶
 ch=chó:🐶;chim:🐦;chuối:🍌;chanh:🍋;chổi:🧹;chuột:🐭
 gh=ghế:🪑;ghẹ:🦀;ghe:🛶;ghi bài:✍️;ghép hình:🧩;ghim:📌
-gi=giỏ:🧺;giày:👟;giường:🛏️;gió:🌬️;giấy:📄;giếng:🪣
+gi=giỏ:🧺;giày:👟;giường:🛏️;gió:🌬️;giấy:📄;giếng:🛢️
 kh=khỉ:🐒;khăn:🧣;khóa:🔒;khế:⭐;khoai:🍠;khủng long:🦕
 ng=ngô:🌽;ngựa:🐴;ngủ:😴;ngỗng:🦢;ngón tay:☝️;ngôi nhà:🏠
-ngh=nghé:🐃;nghe:👂;nghỉ hè:🏖️;củ nghệ:🫚;nghĩ:💭;nghệ sĩ:🎨
+ngh=nghé:🐃;nghe:👂;nghỉ hè:🏖️;củ nghệ:🥕;nghĩ:💭;nghệ sĩ:🎨
 nh=nhà:🏠;nho:🍇;nhện:🕷️;nhím:🦔;nhẫn:💍;nhạc:🎵
-ph=phố:🏘️;phở:🍜;phà:⛴️;cà phê:☕;phao:🛟;phấn:🖍️
-qu=quạt:🪭;quà:🎁;quần:👖;quả:🍎;quyển vở:📒;quân:🪖
-th=thỏ:🐰;thư:✉️;thìa:🥄;thang:🪜;thuyền:⛵;thước:📏
+ph=phố:🏘️;phở:🍜;phà:⛴️;cà phê:☕;phao:🏊;phấn:🖍️
+qu=quạt:🌬️;quà:🎁;quần:👖;quả:🍎;quyển vở:📒;quân:⛑️
+th=thỏ:🐰;thư:✉️;thìa:🥄;thang:🏢;thuyền:⛵;thước:📏
 tr=tre:🎋;trâu:🐃;trăng:🌙;trống:🥁;trứng:🥚;trời:🌤️`);
 /* ===== ôn tập ===== */
 const rows=t=>t.trim().split('|').map(x=>x.split(','));
 const LETTERS=rows(`a,a,ca,☕|ă,á,khăn,🧣|â,ớ,cái cân,⚖️|b,bờ,bóng,⚽|c,cờ,cá,🐟|d,dờ,dê,🐐|đ,đờ,đèn,💡|e,e,xe,🚗|ê,ê,ghế,🪑|g,gờ,gà,🐔|h,hờ,hoa,🌸|i,i,bi,🔵|k,ca,kẹo,🍬|l,lờ,lá,🍃|m,mờ,mèo,🐱|n,nờ,nơ,🎀|o,o,ong,🐝|ô,ô,ô tô,🚙|ơ,ơ,cờ,🚩|p,pờ,đèn pin,🔦|q,cu,quê,🏡|r,rờ,rùa,🐢|s,sờ,sao,⭐|t,tờ,táo,🍎|u,u,tủ,🗄️|ư,ư,sư tử,🦁|v,vờ,voi,🐘|x,xờ,xe đạp,🚲|y,i dài,y tá,👩‍⚕️`);
-const DIGRAPHS=rows(`ch,chờ,chó,🐶|gh,gờ,ghế,🪑|gi,giờ,giỏ,🧺|kh,khờ,khỉ,🐒|ng,ngờ,ngô,🌽|ngh,ngờ,nghé,🐃|nh,nhờ,nhà,🏠|ph,phờ,phố,🏘️|qu,quờ,quạt,🪭|th,thờ,thỏ,🐰|tr,trờ,tre,🎋`);
+const DIGRAPHS=rows(`ch,chờ,chó,🐶|gh,gờ,ghế,🪑|gi,giờ,giỏ,🧺|kh,khờ,khỉ,🐒|ng,ngờ,ngô,🌽|ngh,ngờ,nghé,🐃|nh,nhờ,nhà,🏠|ph,phờ,phố,🏘️|qu,quờ,quạt,🌬️|th,thờ,thỏ,🐰|tr,trờ,tre,🎋`);
 const THANH=rows(`ma,thanh ngang|má,thanh sắc|mà,thanh huyền|mả,thanh hỏi|mã,thanh ngã|mạ,thanh nặng`);
 /* nhóm vần: vần, từ có vần đó */
 const VANS=[
@@ -1586,7 +1612,7 @@ const UNITS=[
  ['In the school canteen','Nn','bananas,những quả chuối,🍌|noodles,mì,🍜|nuts,hạt lạc,🥜',"She's having noodles."],
  ['In the toy shop','Tt','teddy bear,gấu bông,🧸|tiger,con hổ,🐯|top,con quay,🌀|turtle,con rùa,🐢','I can see a tiger.'],
  ['At the football match','Ff','face,khuôn mặt,😊|father,bố,👨|foot,bàn chân,🦶|football,bóng đá,⚽','Point to your hand.'],
- ['At home','Ww','wash,lau rửa,🧼|water,nước,💧|window,cửa sổ,🪟','How many windows can you see? I can see six.']];
+ ['At home','Ww','wash,lau rửa,🧼|water,nước,💧|window,cửa sổ,🖼️','How many windows can you see? I can see six.']];
 const ENNUM=rows('1,one|2,two|3,three|4,four|5,five|6,six|7,seven|8,eight|9,nine|10,ten');
 const COLORS=rows('red,màu đỏ,#e53935|blue,màu xanh dương,#1e88e5|green,màu xanh lá,#43a047|yellow,màu vàng,#fdd835|orange,màu cam,#fb8c00|pink,màu hồng,#f06292|black,màu đen,#212121|white,màu trắng,#ffffff');
 
@@ -1626,7 +1652,7 @@ function wordSheet(title,id,list,l){ /* list: [chữ, hình, nghĩa] */
 const it=(face,say,head,words,qs,more)=>({face,say,head,words,qs,more});
 const dotsRow=(n,e)=>'<div class="count">'+Array(n).fill(e).join(' ')+'</div>';
 function numberItem(n){const e=['🍎','⭐','🐟','🎈','🌸'][n%5];
-  const count=()=>{const f=pick(['🍎','⭐','🐟','🎈','🌸','🐱']);return Q('Có mấy hình?',n?dotsRow(n,f):big('🫙'),n,others([...Array(11).keys()],n,2))};
+  const count=()=>{const f=pick(['🍎','⭐','🐟','🎈','🌸','🐱']);return Q('Có mấy hình?',n?dotsRow(n,f):big('🥫'),n,others([...Array(11).keys()],n,2))};
   const name=()=>Q('Số nào đọc là “'+read(n)+'”?','',n,others([...Array(11).keys()],n,2),{say:read(n)});
   return it('<b>'+n+'</b><i>'+'🔵'.repeat(n)+'</i><small>'+read(n)+'</small>',read(n),'<div class="huge">'+n+'</div><h3>'+read(n)+'</h3>',[...Array(n).keys()].map(i=>W(emo(e)+'<b>'+(i+1)+'</b>',read(i+1))),[count,name],n?'Bấm từng hình để đếm':'Số không: không có gì cả')}
 function sumItem(a,op,c){const r=op==='+'?a+c:a-c,words=a+(op==='+'?' cộng ':' trừ ')+c+' bằng '+r,t=a+' '+op+' '+c;
@@ -1642,7 +1668,7 @@ function columnItem(x,op,y){const r=op==='+'?x+y:x-y,f=(p,q)=>op==='+'?p+q:p-q,u
   const col='<pre>'+String(x).padStart(4)+'\n'+op+String(y).padStart(3)+'\n────\n'+String(r).padStart(4)+'</pre>';
   const q=()=>Q('Kết quả là?',big(t),r,others(close(r),r,2));
   return it(col+'<small>'+t+'</small>',x+(op==='+'?' cộng ':' trừ ')+y+' bằng '+r,col,[W('<small>Bước 1: đơn vị</small><b>'+u+' '+op+' '+v+' = '+f(u,v)+'</b>','Hàng đơn vị bằng '+f(u,v)),W('<small>Bước 2: chục</small><b>'+(d?c+' '+op+' '+d+' = '+f(c,d):'hạ '+c)+'</b>','Hàng chục bằng '+(d?f(c,d):c))],[q],'Tính từ phải sang trái')}
-const REAL={'hình tròn':'🍪:bánh quy|🕒:đồng hồ|🪙:đồng xu','hình vuông':'🧇:bánh quế vuông|🪟:cửa sổ|🟨:giấy gấp','hình tam giác':'🍕:miếng pi-za|⛺:cái lều|📐:thước ê ke','hình chữ nhật':'🚪:cánh cửa|📱:điện thoại|💵:tờ tiền','khối lập phương':'🎲:xúc xắc|🧊:viên đá|🎁:hộp quà vuông','khối hộp chữ nhật':'🧱:viên gạch|📦:thùng hàng|🧃:hộp sữa'};
+const REAL={'hình tròn':'🍪:bánh quy|🕒:đồng hồ|💰:đồng xu','hình vuông':'🧇:bánh quế vuông|🖼️:cửa sổ|🟨:giấy gấp','hình tam giác':'🍕:miếng pi-za|⛺:cái lều|📐:thước ê ke','hình chữ nhật':'🚪:cánh cửa|📱:điện thoại|💵:tờ tiền','khối lập phương':'🎲:xúc xắc|🧊:viên đá|🎁:hộp quà vuông','khối hộp chữ nhật':'🧱:viên gạch|📦:thùng hàng|🧃:hộp sữa'};
 function shapeItem([n,s],all){const q=()=>Q('Đâu là '+n+'?','',n,others(all.map(x=>x[0]),n,2),{label:v=>all.find(x=>x[0]===v)[1]});
   const nameQ=()=>Q('Đây là hình gì?','<div class="shapeq">'+s+'</div>',n,others(all.map(x=>x[0]),n,2),{say:n,nosay:true});
   return it(s+'<small>'+n+'</small>',n,'<div class="shapeq">'+s+'</div><h3>'+n+'</h3>',(REAL[n]||'').split('|').filter(Boolean).map(x=>{const [p,w]=x.split(':');return W(emo(p)+'<b>'+w+'</b>',w)}),[nameQ,q],'Đồ vật quanh em')}
@@ -1680,8 +1706,20 @@ const RV={
 
 /* ===== bài học của một thẻ ===== */
 const itemKey=(sh,i)=>sh[1]+':'+i;
+
+/* chữ và số nhiều màu, căn giữa; bọc cột trái/phải cho màn chơi 2 cột */
+const FXC=['#ef476f','#118ab2','#f4a300','#06a77d','#8e5bd9','#ff7b3a'];let fxi=0;
+function fx(root){root.querySelectorAll('.big,.huge').forEach(b=>{if(b.closest('button'))return;
+  const w=document.createTreeWalker(b,NodeFilter.SHOW_TEXT),nodes=[];while(w.nextNode())if(!w.currentNode.parentElement.classList.contains('fxc'))nodes.push(w.currentNode);
+  nodes.forEach(n=>{const t=n.nodeValue;if(!/[\p{L}\p{N}]/u.test(t))return;const f=document.createDocumentFragment(),long=t.length>16;
+   const parts=long?t.split(/(\s+)/):[...t.matchAll(/([\p{L}\p{N}](?![\uFE0F\u20E3])|[^\p{L}\p{N}]|[\p{L}\p{N}][\uFE0F\u20E3]+)/gu)].map(m=>m[0]);
+   parts.forEach(c=>{if(/^[\p{L}\p{N}]$/u.test(c)||(long&&/\S/.test(c))){const e=document.createElement('span');e.className='fxc';e.style.color=FXC[fxi++%FXC.length];e.textContent=c;f.append(e)}else f.append(document.createTextNode(c))});
+   n.replaceWith(f)})})}
+new MutationObserver(()=>{const st=$('#stage');if(!st)return;
+  if(st.classList.contains('duo')&&!st.querySelector(':scope>.duoL')){const row=st.querySelector(':scope>.row');if(row){const rowFirst=st.firstElementChild===row,L=document.createElement('div');L.className='duoL';[...st.children].filter(c=>c!==row).forEach(c=>L.append(c));rowFirst?st.append(L):st.prepend(L)}}
+  const L=st.querySelector(':scope>.duoL');if(L){fx(st);L.querySelectorAll('.pic').forEach(p=>{const n=(p.textContent.match(/\p{Extended_Pictographic}/gu)||[]).length;p.classList.toggle('rowpic',n>2);if(n>2&&!p.querySelector('[style*="dashed"]')){const W=(p.parentElement.clientWidth||320)-24;p.style.fontSize=Math.round(Math.max(30,Math.min(58,W/(n*1.5))))+'px'}});const wide=!!L.querySelector('.rowpic,svg.vn,.strip,table')||L.textContent.length>130;st.classList.toggle('stack',wide)}else fx(st)}).observe($('#stage'),{childList:true,subtree:true});
 function lesson(sh,i){const x=sh[2][i];cur=[sh,i];seen[itemKey(sh,i)]=1;save('dao-lop1-hoc',seen);
-  $('#lshead').innerHTML=x.head;$('#lsmsg').textContent='';$('#lscount').textContent=(i+1)+'/'+sh[2].length;
+  $('#lshead').innerHTML=x.head;fx($('#lshead'));$('#lsmsg').textContent='';$('#lscount').textContent=(i+1)+'/'+sh[2].length;
   $('#lsmore').textContent=x.words.length?x.more||'Bấm từng từ để nghe':x.more||'';
   const g=$('#lswords');g.innerHTML='';x.words.forEach((w,k)=>{const b=el('button','rv pop',w.h,()=>{b.classList.add('on');tell(w.t,x.l)});b.style.animationDelay=k*.09+'s';g.append(b)});
   $('#lsplay').hidden=!x.qs.length;$('#lsprev').disabled=i===0;$('#lsnext').disabled=i===sh[2].length-1;
