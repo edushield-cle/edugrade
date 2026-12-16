@@ -177,9 +177,14 @@ nav button{padding:6px 3px;font-size:13px;flex:auto;line-height:1.2}
 nav button[aria-current=page]{background:var(--blue);color:#fff}
 @media(min-width:900px){nav{display:flex;width:auto;order:0}nav button{flex:none;font-size:15px;padding:6px 13px}}
 </style>
-<header class="top"><div>
+<aside id="side" aria-label="Menu chính"><div class="sbh"><svg class="lg" viewBox="0 0 120 120" aria-hidden="true"><use href="#dino"/></svg><b>StudyDino</b></div>
+<nav id="nav"><button data-v="home"><i>🏠</i><span>Trang chủ</span></button><button data-v="ontap"><i>📚</i><span>Bài học</span></button><button data-v="luyen"><i>🎯</i><span>Ôn tập</span></button><button data-v="exam"><i>📝</i><span>Thi thử</span></button><button data-v="parent"><i>👨‍👩‍👧</i><span>Phụ huynh</span></button></nav>
+<div class="sbt">Môn học</div>
+<nav id="nav2"><button data-s="toan"><i>🔢</i><span>Toán</span></button><button data-s="viet"><i>📖</i><span>Tiếng Việt</span></button><button data-s="anh"><i>🔤</i><span>Tiếng Anh</span></button><button data-r="1"><i>⭐</i><span>Góc đọc</span></button></nav>
+<button id="sbtoggle" aria-label="Thu gọn menu"><i>◀</i><span>Thu gọn</span></button></aside><div id="sbback"></div>
+<header class="top"><div><button id="burger" aria-label="Mở menu">☰</button>
   <span class="logo"><svg class="lg" viewBox="0 0 120 120" aria-hidden="true"><use href="#dino"/></svg> StudyDino</span><span class="pill" id="total"></span><button id="music" aria-label="Bật tắt nhạc nền">🎵</button><button id="mute" aria-label="Bật tắt tiếng hiệu ứng và giọng đọc">🔔</button>
-  <nav id="nav"><button data-v="home">Trang chủ</button><button data-v="ontap">Bài học</button><button data-v="luyen">Ôn tập</button><button data-v="exam">Thi thử</button><button data-v="parent">Phụ huynh</button></nav>
+
 </div></header>
 <main>
 <style>
@@ -202,16 +207,16 @@ main{padding:16px 14px 30px;min-height:70vh}
       <button class="go" id="daily">▶ Chơi một trò bất kì</button><button data-go="ontap">📚 Bài học</button><button data-go="exam">📝 Thi thử</button></div>
     <div class="dh"><svg class="" viewBox="0 0 120 120" aria-hidden="true"><use href="#dino"/></svg><span class="bub">Chào con! Mình là Dino 🦖</span></div>
   </div>
+  <div class="subj" id="subj"><button data-j="secT" class="sT"><b>🔢</b><span>Toán</span></button><button data-j="secV" class="sV"><b>📖</b><span>Tiếng Việt</span></button><button data-j="secE" class="sE"><b>🔤</b><span>Tiếng Anh</span></button><button data-j="secR" class="sR"><b>⭐</b><span>Góc đọc</span></button></div>
   <div class="chest" id="chest"></div>
   <div id="hstats"></div>
-  <div class="feat"><div><i>📗</i><span><b>Theo sách giáo khoa</b><small>Bám chương trình lớp 1, bộ Kết nối tri thức.</small></span></div><div><i>🌱</i><span><b>Từ dễ đến khó</b><small>Mỗi trò chơi có 3 mức, tăng dần trong 10 câu.</small></span></div><div><i>🦉</i><span><b>Bạn Cú động viên</b><small>Có lời khen, giọng đọc và nhạc vui tai.</small></span></div></div>
 </section>
 <div id="subs" hidden><h2>🎯 Ôn tập</h2><div class="chips"><button data-s="toan">Toán</button><button data-s="viet">Tiếng Việt</button><button data-s="anh">Tiếng Anh</button></div></div>
 <div class="terms" id="terms"><button data-t="0">Cả năm</button><button data-t="1">Học kì 1</button><button data-t="2">Học kì 2</button></div>
-<div class="sec" id="secT"><h2>🔢 Đảo Toán</h2><div class="grid" id="gToan"></div></div>
-<div class="sec" id="secV"><h2>📖 Đảo Tiếng Việt</h2><div class="grid" id="gViet"></div></div>
-<div class="sec" id="secR"><h2>⭐ Góc đọc: Em yêu Tổ quốc</h2><p style="margin:-4px 0 10px">Ca dao dân gian và những câu chuyện ngắn. Đọc bài rồi trả lời câu hỏi.</p><div class="grid" id="gRead"></div></div>
-<div class="sec" id="secE"><h2>🔤 Đảo Tiếng Anh</h2><div class="grid" id="gAnh"></div></div>
+<div class="sec" id="secT"><h2>🔢 Toán<span class="cnt"></span></h2><div class="grid" id="gToan"></div></div>
+<div class="sec" id="secV"><h2>📖 Tiếng Việt<span class="cnt"></span></h2><div class="grid" id="gViet"></div></div>
+<div class="sec" id="secR"><h2>⭐ Góc đọc: Em yêu Tổ quốc<span class="cnt"></span></h2><p style="margin:-4px 0 10px">Ca dao dân gian và những câu chuyện ngắn. Đọc bài rồi trả lời câu hỏi.</p><div class="grid" id="gRead"></div></div>
+<div class="sec" id="secE"><h2>🔤 Tiếng Anh<span class="cnt"></span></h2><div class="grid" id="gAnh"></div></div>
 
 <style>
 #play{max-width:760px;margin:0 auto}
@@ -297,7 +302,7 @@ footer{padding:0 14px 28px;font-size:14px;color:var(--soft);text-align:center}
 </main>
 <footer><div class="foot"><div><h4><svg class="lg" viewBox="0 0 120 120" aria-hidden="true"><use href="#dino"/></svg> StudyDino</h4><p>Học mà chơi, chơi mà học. Nội dung bám sát môn Toán, Tiếng Việt, Tiếng Anh lớp 1 (bộ sách Kết nối tri thức), xếp từ dễ đến khó.</p></div>
 <div><h4>Đi nhanh tới</h4><div class="fl"><button data-v="ontap">📚 Bài học</button><button data-v="luyen">🎯 Ôn tập</button><button data-v="exam">📝 Thi thử</button><button data-v="parent">👨‍👩‍👧 Phụ huynh</button></div></div>
-<small id="vstat">Bản 16/12 14:00 · Giọng đọc: chưa đọc câu nào</small><small>Câu hỏi do người soạn tự biên soạn cho học sinh lớp 1. Ba mẹ nên ngồi cùng con để trò chuyện về từng câu. Kết quả chỉ lưu trên thiết bị này.</small></div></footer>
+<small id="vstat">Bản 16/12 15:30 · Giọng đọc: chưa đọc câu nào</small><small>Câu hỏi do người soạn tự biên soạn cho học sinh lớp 1. Ba mẹ nên ngồi cùng con để trò chuyện về từng câu. Kết quả chỉ lưu trên thiết bị này.</small></div></footer>
 <style>
 /* ===== Clean & Kid-Friendly Minimalist ===== */
 :root,:root[data-theme=light]{--page:#faf9f6;--sea:#f2f4f8;--card:#fff;--ink:#2b3648;--soft:#687488;--sand:#fff0c2;--line:#e8e5de;--blue:#2f73d6;--coral:#e9633f;--leaf:#1f8f5f;--shade:0 2px 10px rgba(43,54,72,.06)}
@@ -401,6 +406,40 @@ html body .hero button[data-go=ontap],html body .hero button[data-go=exam]{backg
 .tile::after{content:"CHƠI NGAY  →";display:block;margin:8px 10px 12px;padding:10px 6px;border-radius:14px;background:var(--c);color:#fff;text-align:center;font:800 13px Nunito,sans-serif;letter-spacing:.05em;box-shadow:0 4px 0 var(--cd)}
 .tile:active::after{transform:translateY(3px);box-shadow:0 1px 0 var(--cd)}
 #bgart{opacity:.3}
+
+/* ===== Thanh công cụ bên trái ===== */
+#chest,#hstats{display:none!important}
+.sec{scroll-margin-top:76px}
+#side{position:fixed;left:0;top:0;bottom:0;width:236px;z-index:30;background:#fff;border-right:2px solid #e3e8f5;display:flex;flex-direction:column;gap:6px;padding:14px 12px;overflow-y:auto;transition:transform .25s,width .2s}
+#side .sbh{display:flex;align-items:center;gap:8px;padding:4px 6px 12px;color:var(--navy);font:800 21px 'Baloo 2',sans-serif}#side .sbh .lg{width:38px;height:38px}
+#side nav{display:flex!important;flex-direction:column;gap:4px;width:auto;padding:0;grid-template-columns:none}
+#side nav button{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border:2px solid transparent;border-radius:16px;background:transparent;color:#34406b;font:800 16px 'Nunito',sans-serif;text-align:left;box-shadow:none;flex:none;min-height:48px}
+#side nav button i{font-style:normal;font-size:24px;width:30px;text-align:center;flex:none}
+#side nav button:hover{background:#f1f5ff}
+#side nav button[aria-current=page],#side nav button[aria-current=page][data-v]{background:#e5efff;color:var(--navy);border-color:#bcd4fb;box-shadow:0 3px 0 #bcd4fb}
+#side .sbt{margin:12px 8px 2px;font:800 12px Nunito,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8a93b4}
+#nav2 button[data-s=toan] i{filter:none}
+#sbtoggle{margin-top:auto;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;border:2px dashed #cfd8ee;background:#fff;color:#6b7699;font:800 14px Nunito,sans-serif;box-shadow:none}
+#sbtoggle i{font-style:normal;width:30px;text-align:center}
+#burger{display:none;width:44px;height:44px;border-radius:14px;background:#eef3ff;color:var(--navy);font-size:22px;padding:0;box-shadow:0 3px 0 #cfd8ee}
+#sbback{display:none}
+@media(min-width:900px){body{padding-left:236px;transition:padding .2s}body.sbc{padding-left:84px}body.playing{padding-left:0}body.playing #side{display:none}
+ .top .logo{display:none}.top div{justify-content:flex-end}
+ body.sbc #side{width:84px;padding:14px 8px}body.sbc #side span,body.sbc #side .sbh b,body.sbc #side .sbt{display:none}body.sbc #side nav button,body.sbc #sbtoggle{justify-content:center;padding:11px 0}body.sbc #side .sbh{justify-content:center}
+ main,footer{max-width:1040px}.grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1280px){.grid{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:899px){#side{transform:translateX(-105%);width:270px;box-shadow:none}body.navopen #side{transform:none;box-shadow:8px 0 30px rgba(20,30,70,.25)}#burger{display:inline-flex;align-items:center;justify-content:center}#sbtoggle{display:none}
+ body.navopen #sbback{display:block;position:fixed;inset:0;background:rgba(20,30,70,.45);z-index:25}body.playing #burger{display:none}.top .logo{margin-right:auto}}
+/* ===== Thẻ môn học ở trang chủ ===== */
+.subj{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0 4px}
+.subj button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 4px 10px;border:2px solid var(--navy);border-radius:20px;background:var(--bl);color:var(--navy);font:800 14px/1.2 'Baloo 2',Nunito,sans-serif;box-shadow:0 4px 0 var(--navy);min-height:92px}
+.subj button b{font-size:34px;line-height:1}.subj .sV{background:var(--pk)}.subj .sE{background:var(--gr)}.subj .sR{background:var(--lv)}
+.subj button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--navy)}
+.sec h2 .cnt{background:#eef2ff;color:#4a5680;border:1.5px solid #cfd8ee;border-radius:99px;padding:0 9px;font:800 13px/22px Nunito,sans-serif}
+.terms button{min-height:44px;font-size:15px}
+.top .pill{font-size:16px}
+@media(max-width:380px){.subj button{font-size:12.5px;min-height:84px}.subj button b{font-size:30px}}
+@media(max-width:899px){.top div{gap:6px;flex-wrap:nowrap}.top .logo{font-size:0;margin-right:auto;flex:none}.top .logo .lg{width:36px;height:36px}.top .pill{margin-left:auto}#mute,#music{width:40px;height:40px;flex:none}}
 </style>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -445,7 +484,7 @@ const canSay=l=>!!(voice(l)||(aiHost()&&Date.now()>aiOff));
 function ended(n){if(n!==sayNo)return;talking=false;duck(.09);const f=after;after=null;if(f)f()}
 function hush(){sayNo++;talking=false;after=null;if(playing){try{playing.stop()}catch(e){}playing=null;duck(.09)}if(synth)synth.cancel()}
 function deviceSay(t,l,st){const v=voice(l);vstat('giọng của thiết bị'+(v?' ('+v.name+')':' (không có giọng tiếng Việt)')+(aiHost()?' · AI chưa dùng được':' · mở bằng link Apps Script mới có giọng AI'));if(!v){$('#novoice').hidden=false;return ended(sayNo)}const mine=sayNo,u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=st==='khen'?.88:.66;u.pitch=st==='khen'?1.4:1.25;u.onstart=()=>duck(.025);u.onend=u.onerror=()=>ended(mine);synth.speak(u)}
-function vstat(m){const e=$('#vstat');if(e)e.textContent='Bản 16/12 14:00 · Giọng đọc: '+m}
+function vstat(m){const e=$('#vstat');if(e)e.textContent='Bản 16/12 15:30 · Giọng đọc: '+m}
 function playClip(buf){toast();vstat('AI (giọng nữ Gemini) ✅');const n=ac.createBufferSource();n.buffer=buf;n.connect(ac.destination);n.onended=()=>{if(playing===n){playing=null;ended(sayNo)}};playing=n;duck(.025);n.start()}
 let toastT=0;function toast(m,ms){const e=$('#aitoast');if(!m){e.hidden=true;return}e.textContent=m;e.hidden=false;clearTimeout(toastT);if(ms)toastT=setTimeout(()=>e.hidden=true,ms)}
 const pend=new Map(),VOICE_VER='v4';
@@ -1114,9 +1153,11 @@ function view(v){if(v!=='none')document.body.dataset.s={luyen:{toan:'T',viet:'V'
   const home=v==='home',lu=v==='luyen',on=k=>home||(lu&&lsub===k);$('#home').hidden=!home;$('#subs').hidden=!lu;$('#secT').hidden=!on('toan');$('#secV').hidden=!on('viet');$('#secE').hidden=!on('anh');$('#secR').hidden=!on('viet');$('#terms').hidden=!(home||lu);
   $$('#subs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===lsub));
   $('#exam').hidden=v!=='exam';$('#ontap').hidden=v!=='ontap';$('#parent').hidden=v!=='parent';
-  $$('#nav button').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  $$('#nav button').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));$$('#nav2 button').forEach(b=>(b.dataset.s&&lu&&lsub===b.dataset.s)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));document.body.classList.remove('navopen');
   refresh();scrollTo(0,0)}
-function refresh(){let sum=0;IDS.forEach(id=>{const s=best[id]||0,g=GAMES[id],t=$('[data-g='+id+']');sum+=s;t.querySelector('small').textContent='★'.repeat(s)+'☆'.repeat(3-s);t.hidden=!!(term&&g.t&&g.t!==term)});
+function refresh(){refresh0();counts()}
+function counts(){[['gToan','secT'],['gViet','secV'],['gAnh','secE'],['gRead','secR']].forEach(([g,sc])=>{const c=document.querySelector('#'+sc+' .cnt');if(c)c.textContent=[...document.querySelectorAll('#'+g+' .tile')].filter(t=>!t.hidden).length})}
+function refresh0(){let sum=0;IDS.forEach(id=>{const s=best[id]||0,g=GAMES[id],t=$('[data-g='+id+']');sum+=s;t.querySelector('small').textContent='★'.repeat(s)+'☆'.repeat(3-s);t.hidden=!!(term&&g.t&&g.t!==term)});
   $$('#terms button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.t===term));
   $('#total').textContent='⭐ '+sum+'/'+MAX;
   $('#chest').innerHTML='<span>'+(sum>=GOAL?'👑':'🧰')+'</span><div><b>'+(sum>=GOAL?'Con đã mở được rương kho báu! 💎':'Gom thêm '+(GOAL-sum)+' sao để mở rương')+'</b><div class="meter"><i style="width:'+Math.min(100,sum/GOAL*100)+'%"></i></div></div>';
@@ -1170,6 +1211,11 @@ function exam(){screen();scenery('exam',exS);const list=examList(),missed=[],nam
 
 IDS.forEach(id=>{const g=GAMES[id],t=el('button','tile'+(g.s==='V'||g.s==='R'?' v':g.s==='E'?' e':''),(g.fresh?'<u>MỚI</u>':'')+'<b>'+g.i+'</b><strong>'+g.n+'</strong><em>'+g.d+'</em><i>'+(g.t?'Học kì '+g.t:'Cả năm')+'</i><small></small>',()=>start(id));t.dataset.g=id;$({T:'#gToan',V:'#gViet',E:'#gAnh',R:'#gRead'}[g.s]).append(t)});
 $$('#nav button').forEach(b=>b.onclick=()=>view(b.dataset.v));
+$$('#nav2 button').forEach(b=>b.onclick=()=>{if(b.dataset.s){lsub=b.dataset.s;view('luyen')}else{lsub='viet';view('luyen');setTimeout(()=>$('#secR').scrollIntoView({behavior:'smooth'}),60)}});
+$$('#subj button').forEach(b=>b.onclick=()=>$('#'+b.dataset.j).scrollIntoView({behavior:'smooth',block:'start'}));
+$('#burger').onclick=()=>document.body.classList.toggle('navopen');$('#sbback').onclick=()=>document.body.classList.remove('navopen');
+(()=>{const t=$('#sbtoggle'),set=c=>{document.body.classList.toggle('sbc',c);t.querySelector('span').textContent=c?'Mở rộng':'Thu gọn';t.querySelector('i').textContent=c?'▶':'◀';try{localStorage.setItem('dino-sb',c?'1':'')}catch(e){}};let c=false;try{c=!!localStorage.getItem('dino-sb')}catch(e){}set(c);t.onclick=()=>set(!document.body.classList.contains('sbc'))})();
+
 $$('#subs button').forEach(b=>b.onclick=()=>{lsub=b.dataset.s;view('luyen')});
 $$('footer [data-v]').forEach(b=>b.onclick=()=>{view(b.dataset.v);scrollTo({top:0,behavior:'smooth'})});
 $('#hstats').innerHTML=[[IDS.filter(i=>GAMES[i].s!=='R').length,'trò chơi'],[IDS.filter(i=>GAMES[i].s==='R').length,'bài đọc'],[3,'môn học'],[3,'mức khó']].map(([n,t])=>'<div><b>'+n+'</b><span>'+t+'</span></div>').join('');
