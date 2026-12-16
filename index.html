@@ -303,7 +303,7 @@ footer{padding:0 14px 28px;font-size:14px;color:var(--soft);text-align:center}
 </main>
 <footer><div class="foot"><div><h4><svg class="lg" viewBox="0 0 120 120" aria-hidden="true"><use href="#dino"/></svg> StudyDino</h4><p>Học mà chơi, chơi mà học. Nội dung bám sát môn Toán, Tiếng Việt, Tiếng Anh lớp 1 (bộ sách Kết nối tri thức), xếp từ dễ đến khó.</p></div>
 <div><h4>Đi nhanh tới</h4><div class="fl"><button data-v="ontap">📚 Bài học</button><button data-v="luyen">🎯 Ôn tập</button><button data-v="exam">📝 Thi thử</button><button data-v="parent">👨‍👩‍👧 Phụ huynh</button></div></div>
-<small id="vstat">Bản 16/12 16:00 · Giọng đọc: chưa đọc câu nào</small><small>Câu hỏi do người soạn tự biên soạn cho học sinh lớp 1. Ba mẹ nên ngồi cùng con để trò chuyện về từng câu. Kết quả chỉ lưu trên thiết bị này.</small></div></footer>
+<small id="vstat">Bản 16/12 17:00 · Giọng đọc: chưa đọc câu nào</small><small>Câu hỏi do người soạn tự biên soạn cho học sinh lớp 1. Ba mẹ nên ngồi cùng con để trò chuyện về từng câu. Kết quả chỉ lưu trên thiết bị này.</small></div></footer>
 <style>
 /* ===== Clean & Kid-Friendly Minimalist ===== */
 :root,:root[data-theme=light]{--page:#faf9f6;--sea:#f2f4f8;--card:#fff;--ink:#2b3648;--soft:#687488;--sand:#fff0c2;--line:#e8e5de;--blue:#2f73d6;--coral:#e9633f;--leaf:#1f8f5f;--shade:0 2px 10px rgba(43,54,72,.06)}
@@ -449,6 +449,29 @@ body[data-s=K]{--sky1:#ffe8cc;--sky2:#fff8ee;--h1:#ffd8a8;--h2:#ffc078;--h3:#ffa
 .subj{grid-template-columns:repeat(5,1fr);gap:6px}
 .subj button{padding:12px 2px 8px;font-size:13px;min-height:88px}.subj button b{font-size:30px}
 @media(min-width:600px){.subj{gap:10px}.subj button{font-size:15px}.subj button b{font-size:36px}}
+
+/* ===== chữ không bị rớt dòng lẻ ===== */
+.ask,#msg,.tile strong,.tile em,.opt,.hero h1,.hero p,h1,h2,h3,.sbt,.subj span{text-wrap:balance}
+p,.story,.gloss,.examnote,li{text-wrap:pretty}
+.ask{word-break:normal;overflow-wrap:normal}
+.opt{overflow-wrap:normal;hyphens:none}
+/* ===== màn chơi 2 cột trên máy tính: hình/đề bên trái, đáp án bên phải ===== */
+@media(min-width:1000px){
+ body.playing #play{max-width:1120px}
+ body.playing .ask{font-size:clamp(28px,2.6vw,38px);max-width:980px;margin-left:auto;margin-right:auto}
+ body.playing .scene{padding:34px 28px 40px}
+ #stage.duo{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:34px;row-gap:4px;align-items:center;justify-content:stretch;padding:28px 32px;min-height:440px}
+ #stage.duo>*{grid-column:1;min-width:0}
+ #stage.duo>.row{grid-column:2;grid-row:1/span 8;flex-direction:column;align-items:stretch;margin:0;gap:14px}
+ #stage.duo>.row .opt{width:100%;min-height:84px}
+ #stage.duo>.row .opt.long{font-size:clamp(20px,1.8vw,26px)}
+ #stage.duo>.gloss{display:none}
+ #stage.duo .pic{font-size:clamp(110px,11vw,170px)}
+ #stage.duo .big{font-size:clamp(64px,7vw,104px)}
+ #stage.duo img{max-height:340px;width:100%;object-fit:cover}
+}
+@media(min-width:1000px){#stage.duo .pic svg.mk{zoom:1.9}#stage.duo .pic svg.vn{zoom:1.6}}
+@media(min-width:600px) and (max-width:999px){#stage .pic svg.mk{zoom:1.3}#stage .pic svg.vn{zoom:1.2}}
 </style>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -493,7 +516,7 @@ const canSay=l=>!!(voice(l)||(aiHost()&&Date.now()>aiOff));
 function ended(n){if(n!==sayNo)return;talking=false;duck(.09);const f=after;after=null;if(f)f()}
 function hush(){sayNo++;talking=false;after=null;if(playing){try{playing.stop()}catch(e){}playing=null;duck(.09)}if(synth)synth.cancel()}
 function deviceSay(t,l,st){const v=voice(l);vstat('giọng của thiết bị'+(v?' ('+v.name+')':' (không có giọng tiếng Việt)')+(aiHost()?' · AI chưa dùng được':' · mở bằng link Apps Script mới có giọng AI'));if(!v){$('#novoice').hidden=false;return ended(sayNo)}const mine=sayNo,u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=st==='khen'?.88:.66;u.pitch=st==='khen'?1.4:1.25;u.onstart=()=>duck(.025);u.onend=u.onerror=()=>ended(mine);synth.speak(u)}
-function vstat(m){const e=$('#vstat');if(e)e.textContent='Bản 16/12 16:00 · Giọng đọc: '+m}
+function vstat(m){const e=$('#vstat');if(e)e.textContent='Bản 16/12 17:00 · Giọng đọc: '+m}
 function playClip(buf){toast();vstat('AI (giọng nữ Gemini) ✅');const n=ac.createBufferSource();n.buffer=buf;n.connect(ac.destination);n.onended=()=>{if(playing===n){playing=null;ended(sayNo)}};playing=n;duck(.025);n.start()}
 let toastT=0;function toast(m,ms){const e=$('#aitoast');if(!m){e.hidden=true;return}e.textContent=m;e.hidden=false;clearTimeout(toastT);if(ms)toastT=setTimeout(()=>e.hidden=true,ms)}
 const pend=new Map(),VOICE_VER='v4';
@@ -575,11 +598,12 @@ const car=v=>'<span class="car q">'+v+'</span>';
 /* ===== khung chơi ===== */
 let game,round,wrong,items,data,spoken='',lang='vi',run=0,term=0;
 function later(fn,ms){const r=run;setTimeout(()=>{if(r===run)fn()},ms)}
-function ask(text,read,l){$('#ask').textContent=text;spoken=read||text;lang=l||'vi'}
+const nb=t=>String(t).replace(/ (\S{1,8})$/,'\u00a0$1');
+function ask(text,read,l){$('#ask').textContent=nb(text);spoken=read||text;lang=l||'vi'}
 function note(ok){const s=stats[game]||(stats[game]={ok:0,no:0});ok?s.ok++:s.no++;save('dao-lop1-stats',stats)}
-const WRONGS=["Suýt trúng rồi! Dino cùng con thử lại nhé.", "Không sao đâu, sai một chút là chuyện nhỏ với Dino!", "Dino khen con dám thử sức! Mình xem lại nhé.", "Gần đúng rồi! Dino chỉ con một xíu nha.", "Lần này chưa trúng, lần sau con sẽ thắng chắc!"];let wbag=[];
+const WRONGS=["Úi, suýt nữa thì đúng rồi! Mình thử lại nhé!", "Không sao hết, Dino vẫn ở đây cổ vũ con nè!", "Gần trúng rồi đó, con nhìn kỹ lại một chút nha!", "Sai một xíu thôi, lần này chắc chắn con làm được!", "Cố lên nào! Dino tin con sẽ tìm ra đáp án đúng!"];let wbag=[];
 const peekWrong=()=>{if(!wbag.length)wbag=mix(WRONGS);return wbag[wbag.length-1]};const takeWrong=()=>{const w=peekWrong();wbag.pop();return w}
-const PRAISE=["Dino khen con: Quá chuẩn luôn!", "Đúng phóc! Dino vỗ tay cho con nè.", "Dino thấy con làm bài siêu đỉnh!", "Chính xác! Con là ngôi sao của Dino.", "Dino thích cách con làm bài gọn gàng quá!", "Tuyệt vời! Con nhớ bài giỏi thật đấy.", "Dino bất ngờ vì con trả lời nhanh thế!", "Giỏi lắm! Con tập trung cực tốt luôn.", "Dino tặng con 100 điểm tự tin nhé!", "Đáp án chuẩn không cần chỉnh luôn!", "Dino thấy con tiến bộ rõ rệt nha!", "Hay quá! Con giải đúng rồi kìa.", "Dino phục con vì làm bài rất cẩn thận!", "Chuẩn luôn! Giữ vững phong độ nha con.", "Dino reo hò vì câu trả lời đúng của con!"];
+const PRAISE=["Hoan hô! Con làm đúng rồi nè!", "Chúc mừng con! Quá giỏi luôn!", "Chính xác! Chúc mừng con!", "Woa, tuyệt vời!", "Con thông minh quá đi mất!", "Chuẩn rồi! Cho Dino đập tay một cái nào!", "Tuyệt cú mèo! Con làm giỏi lắm!", "Giỏi quá! Dino tặng con một ngôi sao lấp lánh!", "Đúng rồi! Con đúng là siêu nhân nhí của Dino!", "Con nhớ bài siêu đỉnh luôn!", "Xuất sắc!", "Giỏi quá! Tiếp tục nhé con!", "Trúng phóc! Con làm Dino tự hào quá!", "Đỉnh thật sự! Không câu nào làm khó được con!"];
 const STREAK=['Hai câu đúng liền! Con tuyệt quá!','Ba câu liên tiếp rồi! Con đỉnh quá đi!','Con đang bay như tên lửa! Dino phấn khích quá!','Đúng liên tục luôn! Con là siêu nhân của Dino!'];
 let streak=0,bag=[],lastP='';
 function praise(){streak++;if(streak>=2&&Math.random()<.6)return STREAK[Math.min(streak-2,3)];if(!bag.length)bag=mix(PRAISE);let p=bag.pop();if(p===lastP&&bag.length)p=bag.pop();lastP=p;fetchClip(bag[bag.length-1],'khen');return p}
@@ -754,7 +778,7 @@ const NUM=['one','two','three','four','five','six','seven','eight','nine','ten']
 function qCount(){const n=L3(rnd(1,4),rnd(3,7),rnd(6,10)),e=pick(['🍎','⭐','🐟','🎈']);return Q('How many? Có mấy hình?','<div style="font-size:42px">'+Array(n).fill(e).join(' ')+'</div>',NUM[n-1],(D()>.67?[NUM[n]||NUM[n-3],NUM[n-2]||NUM[n+1]]:mix(NUM.filter((_,i)=>i!==n-1)).slice(0,2)),{say:NUM[n-1],lang:'en',nosay:true})}
 
 /* một màn hỏi đáp dùng chung */
-function quiz(s,done){const q=items[round];ask(q.q,q.nosay?q.q:q.say||q.q,q.nosay?'vi':q.lang);
+function quiz(s,done){s.classList.add('duo');const q=items[round];ask(q.q,q.nosay?q.q:q.say||q.q,q.nosay?'vi':q.lang);
   if(q.say&&!q.nosay&&!q.lang)spoken=q.say;
   if(q.auto)say(q.say,q.lang);
   s.append(el('div',null,q.html));
@@ -1013,7 +1037,7 @@ READS.forEach(([id,i,n,kind,isPoem,text])=>{const qs=READQ[id],note=NOTES[id]?'<
   const page=()=>el('div',null,artwork(id)+'<div class="story'+(isPoem?' poem':'')+'">'+text+'</div>'+note);
   GAMES[id]={s:'R',t:0,i,n,d:kind,count:()=>qs.length+1,show(s,done){scrollTo(0,0);
     if(round===0){$('#progress').textContent='Đọc bài';ask(n,n+'. '+text+' '+(NOTES[id]||''));const row=el('div','row');row.append(el('button','opt long','✅ Con đọc xong rồi',()=>{tap(660);done()}));s.append(page(),row);return}
-    $('#progress').textContent='Câu '+round+'/'+qs.length;const [q,ok,...no]=qs[round-1];ask(q,q+' '+[ok,...no].sort().join('. hay '));
+    $('#progress').textContent='Câu '+round+'/'+qs.length;s.classList.add('duo');const [q,ok,...no]=qs[round-1];ask(q,q+' '+[ok,...no].sort().join('. hay '));
     s.append(options(mix([ok,...no]),ok,()=>good(done),'Con xem lại tranh và bài đọc nhé','long answer'),el('p','gloss','👇 Xem lại tranh và bài đọc'),page())}}});
 /* ===== trò mới: nối, kéo thả, xếp thứ tự, điền chỗ trống, đi chợ, săn tìm ===== */
 const speakOk=(t,l='vi')=>{if(canSay(l))say(t,l)};
@@ -1157,7 +1181,7 @@ const KW=(r,lo=0,hi=99)=>{const s=new Set();for(const d of mix([1,-1,2,-2,10,-10
 const big2=(a,b)=>'<div class="big">'+esc(a)+'<br>'+esc(b)+'</div>';
 const SEG={0:'abcdef',1:'bc',2:'abdeg',3:'abcdg',4:'bcfg',5:'acdfg',6:'acdefg',7:'abc',8:'abcdefg',9:'abcdfg'};
 const SEGP={a:[9,6,31,6],b:[36,10,36,32],c:[36,40,36,62],d:[9,66,31,66],e:[4,40,4,62],f:[4,10,4,32],g:[9,36,31,36]};
-const matchDigit=d=>'<svg viewBox="-4 -2 52 76" width="54" height="80" stroke-linecap="round" style="margin:0 6px">'+[...SEG[d]].map(k=>{const [x1,y1,x2,y2]=SEGP[k];return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="#d9a35b" stroke-width="6"/><circle cx="'+x1+'" cy="'+y1+'" r="4.6" fill="#e0524a"/>'}).join('')+'</svg>';
+const matchDigit=d=>'<svg class="mk" viewBox="-4 -2 52 76" width="54" height="80" stroke-linecap="round" style="margin:0 6px">'+[...SEG[d]].map(k=>{const [x1,y1,x2,y2]=SEGP[k];return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="#d9a35b" stroke-width="6"/><circle cx="'+x1+'" cy="'+y1+'" r="4.6" fill="#e0524a"/>'}).join('')+'</svg>';
 function qKQue(){const k=L3(0,1,2),d=rnd(0,9),cnt=x=>SEG[x].length;
   if(k===0){const r=cnt(d);return Q('Số này làm từ mấy que diêm?',pic(matchDigit(d)),r,KW(r,2,7),{hint:'Con đếm từng que diêm màu vàng nhé'})}
   if(k===1){let a=rnd(0,9),b=rnd(0,9);const r=cnt(a)+cnt(b);return Q('Hai số này dùng tất cả mấy que diêm?',pic(matchDigit(a)+matchDigit(b)),r,KW(r,2,14),{hint:'Đếm số thứ nhất, đếm số thứ hai rồi cộng lại'})}
@@ -1175,7 +1199,7 @@ function qKChart(){const cats=mix(KBAR).slice(0,3),v=mix([1,2,3,4,5,6,7,8]).slic
   if(k===2){const r=v[idx[0]]-v[idx[2]];return Q('Hàng dài nhất hơn hàng ngắn nhất mấy ô?',pic(chart),r,KW(r,0,9),{hint:'Lấy số ô hàng dài trừ số ô hàng ngắn'})}
   const r=v[0]+v[1]+v[2];return Q('Có tất cả bao nhiêu ô xanh?',pic(chart),r,KW(r,2,24),{hint:'Cộng số ô của ba hàng'})}
 function qKVenn(){let T,A,B;do{T=rnd(6,10);A=rnd(3,T-1);B=rnd(3,T-1)}while(A+B<=T);const both=A+B-T,c=pick([['bạn','thích vẽ','thích hát','Nhóm em có','Bạn nào cũng thích ít nhất một việc.'],['con vật','sống dưới nước','sống trên cạn','Lan đếm được tất cả','Con nào cũng sống ít nhất ở một nơi.'],['bạn','biết bơi','biết đi xe đạp','Lớp Nam có','Bạn nào cũng biết ít nhất một việc.']]);
-  const svgv='<svg viewBox="0 0 220 120" width="240"><circle cx="86" cy="70" r="40" fill="#ffd8a8aa" stroke="#e8590c" stroke-width="3"/><circle cx="134" cy="70" r="40" fill="#a5d8ffaa" stroke="#1971c2" stroke-width="3"/><text x="62" y="14" font-size="13" font-weight="800" fill="#a64400" text-anchor="middle">'+c[1]+'</text><text x="158" y="14" font-size="13" font-weight="800" fill="#1864ab" text-anchor="middle">'+c[2]+'</text><text x="110" y="76" font-size="24" font-weight="800" fill="#16365a" text-anchor="middle">?</text></svg>';
+  const svgv='<svg class="vn" viewBox="0 0 220 120" width="240"><circle cx="86" cy="70" r="40" fill="#ffd8a8aa" stroke="#e8590c" stroke-width="3"/><circle cx="134" cy="70" r="40" fill="#a5d8ffaa" stroke="#1971c2" stroke-width="3"/><text x="62" y="14" font-size="13" font-weight="800" fill="#a64400" text-anchor="middle">'+c[1]+'</text><text x="158" y="14" font-size="13" font-weight="800" fill="#1864ab" text-anchor="middle">'+c[2]+'</text><text x="110" y="76" font-size="24" font-weight="800" fill="#16365a" text-anchor="middle">?</text></svg>';
   if(Math.random()<.6){return Q(c[3]+' '+T+' '+c[0]+'. '+A+' '+c[0]+' '+c[1]+', '+B+' '+c[0]+' '+c[2]+'. '+c[4]+' Có mấy '+c[0]+' vừa '+c[1]+' vừa '+c[2]+'?',pic(svgv),both,KW(both,0,10),{hint:'Cộng '+A+' + '+B+' rồi trừ đi '+T})}
   const r=T-B;return Q(c[3]+' '+T+' '+c[0]+'. '+c[4]+' Có '+B+' '+c[0]+' '+c[2]+'. Hỏi có mấy '+c[0]+' chỉ '+c[1]+' mà không '+c[2]+'?',pic(svgv),r,KW(r,0,10),{hint:'Lấy '+T+' trừ '+B})}
 const KFR=[['🍎','quả táo'],['🍊','quả cam'],['🍌','quả chuối'],['🍇','chùm nho'],['🍓','quả dâu'],['🍐','quả lê']];
@@ -1297,7 +1321,7 @@ function total(){const g=GAMES[game];return g.count?g.count():g.rounds||10}
 function start(g){screen();fetchClip(peekWrong(),'sai');if(!bag.length)bag=mix(PRAISE);fetchClip(bag[bag.length-1],'khen');enTerm=null;scenery(g,GAMES[g].s);game=g;round=0;wrong=0;items=GAMES[g].make?GAMES[g].make():[];streak=0;const by=BYLEN[g];if(by&&Array.isArray(items))items=items.slice(0,10).sort((a,b)=>by(a)-by(b));next()}
 const BYLEN={fish:x=>(x[0]+x[1]+x[3]).length,rhyme:x=>(x[0]+x[1]+x[3]).length,spell:x=>x[1].concat(x[2]).join('').length,sentence:x=>x.split(' ').length,enspell:x=>x[1].length};
 function bar(p){$('#fill').style.width=p*100+'%';$('#runner').style.left=p*100+'%'}
-function reset(n){$('#msg').textContent='';const s=$('#stage');s.innerHTML='';s.style.pointerEvents='';bar(round/n);{const l=LV(round,n);$('#progress').innerHTML=round<n?'Câu '+(round+1)+'/'+n+' <span class="lv lv'+l+'">'+['🌱 Dễ','🌟 Vừa','🔥 Khó'][l]+'</span>':'🏁'}return s}
+function reset(n){$('#msg').textContent='';const s=$('#stage');s.innerHTML='';s.classList.remove('duo');s.style.pointerEvents='';bar(round/n);{const l=LV(round,n);$('#progress').innerHTML=round<n?'Câu '+(round+1)+'/'+n+' <span class="lv lv'+l+'">'+['🌱 Dễ','🌟 Vừa','🔥 Khó'][l]+'</span>':'🏁'}return s}
 function next(){const n=total(),s=reset(n);if(round>=n)return finish();if(round>0&&LV(round,n)>LV(round-1,n))$('#msg').textContent=LV(round,n)===1?'🌟 Lên cấp rồi! Câu hỏi khó hơn một chút.':'🔥 Cấp khó nhất! Con cố lên nhé!';if(Array.isArray(items))for(let k=round;k<=round+2;k++){const x=items[k];if(x&&x.q)fetchClip(x.nosay?x.q:x.say||x.q,'',x.nosay?'vi':x.lang||'vi')}
   GAMES[game].show(s,()=>{round++;next()})}
 function party(){beep([523,659,784,1046]);for(let i=0;i<18;i++){const c=el('span','fall',pick(['⭐','🎉','🌟','🎈']));c.style.left=rnd(0,94)+'vw';c.style.animationDelay=rnd(0,700)+'ms';document.body.append(c);setTimeout(()=>c.remove(),3200)}}
